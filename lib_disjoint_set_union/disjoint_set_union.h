@@ -12,7 +12,7 @@ class DSU {
 
  public:
   DSU() = delete;
-  DSU(size_t);
+  explicit DSU(size_t);
   ~DSU();
 
   inline size_t get_size();

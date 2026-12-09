@@ -1,5 +1,6 @@
 // Copyright 2026 smvax
 
+#include <utility>
 #include "../lib_disjoint_set_union/disjoint_set_union.h"
 
 DSU::DSU(size_t size) {

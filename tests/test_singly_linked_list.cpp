@@ -1,7 +1,7 @@
 // Copyright 2026 smvax
 
-#include <utility>
 #include <gtest/gtest.h>
+#include <utility>
 #include "../lib_singly_linked_list/singly_linked_list.h"
 
 TEST(ClassSinglyLinkedList, can_create_with_default_constructor) {
