@@ -308,8 +308,8 @@ TEST(ClassIteratorForSLL, can_work_with_range_based_for) {
 
 TEST(ClassIteratorForSLL, can_use_const_iterator) {
   const TSLL<int> l = {100, 200};
-  TSLL<int>::const_iterator it = l.begin();
+  TSLL<int>::const_iterator it = l.cbegin();
 
   EXPECT_EQ(*it, 100);
-  EXPECT_TRUE(it != l.end());
+  EXPECT_TRUE(it != l.cend());
 }

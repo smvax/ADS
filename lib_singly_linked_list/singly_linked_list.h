@@ -113,6 +113,9 @@ class TSLL {
   iterator end() noexcept;
   const_iterator begin() const noexcept;
   const_iterator end() const noexcept;
+  const_iterator cbegin() const noexcept;
+  const_iterator cend() const noexcept;
+  // duplicates because automatic & human use
 
  private:
   bool is_containing_node(TNode<T>*) const noexcept;
@@ -370,6 +373,15 @@ typename TSLL<T>::const_iterator TSLL<T>::begin() const noexcept {
 }
 template <class T>
 typename TSLL<T>::const_iterator TSLL<T>::end() const noexcept {
+  return _tail != nullptr ? const_iterator(_tail->next)
+                          : const_iterator(nullptr);
+}
+template <class T>
+typename TSLL<T>::const_iterator TSLL<T>::cbegin() const noexcept {
+  return const_iterator(_head);
+}
+template <class T>
+typename TSLL<T>::const_iterator TSLL<T>::cend() const noexcept {
   return _tail != nullptr ? const_iterator(_tail->next)
                           : const_iterator(nullptr);
 }
