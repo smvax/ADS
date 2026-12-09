@@ -15,39 +15,28 @@ struct TNode {
 
   explicit TNode(const T& val, TNode<T>* next_node = nullptr,
                  TNode<T>* prev_node = nullptr);
-  TNode(const TNode<T>&) = default;
-  TNode(TNode<T>&&) = default;
-
-  T get_data() const noexcept;
-  TNode<T>* get_next() const noexcept;
 };
 
 template <class T>
-TNode<T>::TNode(const T& val, TNode<T>* next_node, TNode<T>* prev_node) {
-  data = val;
-  next = next_node;
-  prev = prev_node;
-}
-template <class T>
-T TNode<T>::get_data() const noexcept {
-  return data;
-}
-template <class T>
-TNode<T>* TNode<T>::get_next() const noexcept {
-  return next;
-}
+TNode<T>::TNode(const T& val, TNode<T>* next_node, TNode<T>* prev_node)
+    : data(val), next(next_node), prev(prev_node) {}
 
 template <class T>
-class TDoublyLinkedList {
+class TDLL {
   TNode<T>* _head;
   TNode<T>* _tail;
   size_t _size;
 
  public:
-  TDoublyLinkedList();
-  ~TDoublyLinkedList();
+  TDLL();
+  TDLL(std::initializer_list<T>);
+  TDLL(const TDLL&);
+  TDLL(TDLL&&) noexcept;
+  ~TDLL();
 
-  inline size_t get_size() const noexcept;
+  inline size_t size() const noexcept;
+  inline TNode<T>* head() const noexcept;
+  inline TNode<T>* tail() const noexcept;
   inline bool is_empty() const noexcept;
 
   TNode<T>* push_front(const T&) noexcept;
@@ -58,124 +47,124 @@ class TDoublyLinkedList {
   T pop_front();
   T pop_back();
   T erase(size_t);
-  T erase(TNode<T>*);
 
   TNode<T>* find(const T&) const noexcept;
 
-  template <class Type>
+  TDLL& operator=(const TDLL&);
+  TDLL& operator=(TDLL&&) noexcept;
+
+  bool operator==(const TDLL&) const noexcept;
+  bool operator!=(const TDLL&) const noexcept;
+
+  // Iterator:
+  template <typename Type, typename NodeType>
   class Iterator {
-    Type* _current;
+   private:
+    NodeType* _current;
 
    public:
-    explicit Iterator(Type* current = nullptr) : _current(current) {}
+    explicit Iterator(NodeType* current = nullptr) : _current(current) {}
     Iterator(const Iterator& other) : _current(other._current) {}
 
-    Iterator<Type>& operator++() {
+    Iterator& operator++() {  // prefix
       if (_current) {
         _current = _current->next;
       }
-      return (*this);
+      return *this;
     }
-    Iterator<Type> operator++(int) {
-      Iterator<Type> tmp = (*this);
+    Iterator operator++(int) {  // postfix
+      Iterator tmp = *this;
       ++(*this);
       return tmp;
     }
-    Iterator<Type>& operator--() {
+    Iterator& operator--() {  // prefix
       if (_current) {
         _current = _current->prev;
       }
-      return (*this);
+      return *this;
     }
-    Iterator<Type> operator--(int) {
-      Iterator<Type> tmp = (*this);
+    Iterator operator--(int) {  // postfix
+      Iterator tmp = *this;
       --(*this);
       return tmp;
     }
-
-    //T& operator*() {
-    //    return (_current->_data);
-    //}
-    const T& operator*() const {
-        return _current->data;
-    }
-    //сделать красивый способ без const 
-    Type* operator->() {
-        return _current;
-    }
-
-    Iterator<Type>& operator=(const Iterator<Type>& other) {
+    Type& operator*() const { return _current->data; }
+    NodeType* operator->() const { return _current; }
+    Iterator& operator=(const Iterator& other) {
       _current = other._current;
-      return (*this);
+      return *this;
     }
-
-    Iterator<Type>& operator+=(size_t offset) {
+    Iterator& operator+=(size_t offset) {
       for (size_t i = 0; i < offset && _current; ++i) {
         _current = _current->next;
       }
-      return (*this);
+      return *this;
     }
-    Iterator<Type> operator+(size_t offset) {
-      Iterator<Type> tmp(_current);
+    Iterator operator+(size_t offset) const {
+      Iterator tmp(_current);
       tmp += offset;
       return tmp;
     }
-
-    Iterator<Type>& operator-=(size_t offset) {
+    Iterator& operator-=(size_t offset) {
       for (size_t i = 0; i < offset && _current; ++i) {
         _current = _current->prev;
       }
-      return (*this);
+      return *this;
     }
-    Iterator<Type> operator-(size_t offset) {
-      Iterator<Type> tmp(_current);
+    Iterator operator-(size_t offset) const {
+      Iterator tmp(_current);
       tmp -= offset;
       return tmp;
     }
 
-    bool operator==(const Iterator<Type>& it) const noexcept {
-      return (_current == it._current);
+    bool operator==(const Iterator& it) const noexcept {
+      return _current == it._current;
     }
-    bool operator!=(const Iterator<Type>& it) const noexcept {
-      return !((*this) == it);
+    bool operator!=(const Iterator& it) const noexcept {
+      return !(*this == it);
     }
   };
 
-  typedef Iterator<TNode<T>> iterator;
-  typedef Iterator<const TNode<T>> const_iterator;
-
-  inline iterator begin() noexcept {
-    return iterator(_head);
-  }
-  inline iterator end() noexcept {
-    return iterator(nullptr);
-  }
-
-  inline const_iterator begin() const noexcept {
-      return const_iterator(_head);
-  }
-  inline const_iterator end() const noexcept {
-      return const_iterator(nullptr);
-  }
-  inline const_iterator cbegin() const noexcept {
-      return const_iterator(_head);
-  }
-  inline const_iterator cend() const noexcept {
-      return const_iterator(nullptr);
-  }
+  typedef Iterator<T, TNode<T>> iterator;
+  typedef Iterator<const T, const TNode<T>> const_iterator;
+  
+  iterator begin() noexcept;
+  iterator end() noexcept;
+  const_iterator begin() const noexcept;
+  const_iterator end() const noexcept;
+  const_iterator cbegin() const noexcept;
+  const_iterator cend() const noexcept;
 
  private:
   bool is_containing_node(TNode<T>*) const noexcept;
 };
 
 template <typename T>
-TDoublyLinkedList<T>::TDoublyLinkedList() {
-  _head = nullptr;
-  _tail = nullptr;
-  _size = 0;
+TDLL<T>::TDLL() : _head(nullptr), _tail(nullptr), _size(0) {}
+template <typename T>
+TDLL<T>::TDLL(std::initializer_list<T> list)
+    : _head(nullptr), _tail(nullptr), _size(0) {
+  for (const auto& item : list) {
+    push_back(item);
+  }
 }
 template <typename T>
-TDoublyLinkedList<T>::~TDoublyLinkedList() {
+TDLL<T>::TDLL(const TDLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
+  TNode<T>* current = other._head;
+  while (current != nullptr) {
+    push_back(current->data);
+    current = current->next;
+  }
+}
+template <typename T>
+TDLL<T>::TDLL(TDLL&& other) noexcept
+    : _head(other._head), _tail(other._tail), _size(other._size) {
+  other._head = nullptr;
+  other._tail = nullptr;
+  other._size = 0;
+}
+template <typename T>
+TDLL<T>::~TDLL() {
   TNode<T>* current = _head;
   while (current != nullptr) {
     TNode<T>* next = current->next;
@@ -185,16 +174,24 @@ TDoublyLinkedList<T>::~TDoublyLinkedList() {
 }
 
 template <class T>
-inline size_t TDoublyLinkedList<T>::get_size() const noexcept {
+inline size_t TDLL<T>::size() const noexcept {
   return _size;
 }
 template <class T>
-inline bool TDoublyLinkedList<T>::is_empty() const noexcept {
+inline TNode<T>* TDLL<T>::head() const noexcept {
+  return _head;
+}
+template <class T>
+inline TNode<T>* TDLL<T>::tail() const noexcept {
+  return _tail;
+}
+template <class T>
+inline bool TDLL<T>::is_empty() const noexcept {
   return _size == 0;
 }
 
 template <typename T>
-TNode<T>* TDoublyLinkedList<T>::push_front(const T& data) noexcept {
+TNode<T>* TDLL<T>::push_front(const T& data) noexcept {
   TNode<T>* tmp = new TNode<T>(data, _head, nullptr);
   if (is_empty()) {
     _tail = tmp;
@@ -202,11 +199,11 @@ TNode<T>* TDoublyLinkedList<T>::push_front(const T& data) noexcept {
     _head->prev = tmp;
   }
   _head = tmp;
-  _size++;
+  ++_size;
   return _head;
 }
 template <typename T>
-TNode<T>* TDoublyLinkedList<T>::push_back(const T& data) noexcept {
+TNode<T>* TDLL<T>::push_back(const T& data) noexcept {
   TNode<T>* tmp = new TNode<T>(data, nullptr, _tail);
   if (is_empty()) {
     _head = tmp;
@@ -214,40 +211,41 @@ TNode<T>* TDoublyLinkedList<T>::push_back(const T& data) noexcept {
     _tail->next = tmp;
   }
   _tail = tmp;
-  _size++;
+  ++_size;
   return _tail;
 }
+
 template <typename T>
-TNode<T>* TDoublyLinkedList<T>::insert(const T& data_n, size_t pos) {
+TNode<T>* TDLL<T>::insert(const T& value, size_t pos) {
   if (pos > _size) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
   if (pos == 0) {
-    return push_front(data_n);
+    return push_front(value);
   }
   if (pos == _size) {
-    return push_back(data_n);
+    return push_back(value);
   }
-  TNode<T>* next_n;
+  TNode<T>* searcher;
   if (pos < _size / 2) {
-    next_n = _head;
+    searcher = _head;
     for (size_t i = 0; i < pos; ++i) {
-      next_n = next_n->next;
+      searcher = searcher->next;
     }
   } else {
-    next_n = _tail;
+    searcher = _tail;
     for (size_t i = _size - 1; i > pos; --i) {
-      next_n = next_n->prev;
+      searcher = searcher->prev;
     }
   }
-  TNode<T>* new_node = new TNode<T>(data_n, next_n, next_n->prev);
-  (next_n->prev)->next = new_node;
-  next_n->prev = new_node;
-  _size++;
+  TNode<T>* new_node = new TNode<T>(value, searcher, searcher->prev);
+  (searcher->prev)->next = new_node;
+  searcher->prev = new_node;
+  ++_size;
   return new_node;
 }
 template <typename T>
-TNode<T>* TDoublyLinkedList<T>::insert(const T& data, TNode<T>* node_pos) {
+TNode<T>* TDLL<T>::insert(const T& data, TNode<T>* node_pos) {
   if (!is_containing_node(node_pos)) {
     throw std::logic_error("ERROR: DLL doesn't contain this node!");
   }
@@ -258,14 +256,14 @@ TNode<T>* TDoublyLinkedList<T>::insert(const T& data, TNode<T>* node_pos) {
     (node_pos->next)->prev = new_node;
   }
   node_pos->next = new_node;
-  _size++;
+  ++_size;
   return new_node;
 }
 
 template <typename T>
-T TDoublyLinkedList<T>::pop_front() {
+T TDLL<T>::pop_front() {
   if (is_empty()) {
-    throw std::logic_error("ERROR: DLL is empty. Can't pop_front!");
+    throw std::underflow_error("ERROR: DLL is empty. Can't pop_front!");
   }
   TNode<T>* tmp_to_del = _head;
   T val = tmp_to_del->data;
@@ -276,12 +274,15 @@ T TDoublyLinkedList<T>::pop_front() {
     _head->prev = nullptr;
   }
   delete tmp_to_del;
-  _size--;
+  --_size;
   return val;
 }
+
 template <typename T>
-T TDoublyLinkedList<T>::pop_back() {
-  if (is_empty()) throw std::logic_error("ERROR: DLL is empty. Can't pop_back!");
+T TDLL<T>::pop_back() {
+  if (is_empty()) {
+    throw std::underflow_error("ERROR: DLL is empty. Can't pop_back!");
+  }
   TNode<T>* tmp_to_del = _tail;
   T res = tmp_to_del->data;
   _tail = _tail->prev;
@@ -291,11 +292,11 @@ T TDoublyLinkedList<T>::pop_back() {
     _tail->next = nullptr;
   }
   delete tmp_to_del;
-  _size--;
+  --_size;
   return res;
 }
 template <typename T>
-T TDoublyLinkedList<T>::erase(size_t pos) {
+T TDLL<T>::erase(size_t pos) {
   if (pos >= _size || is_empty()) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
@@ -321,29 +322,12 @@ T TDoublyLinkedList<T>::erase(size_t pos) {
   (tmp_to_del->prev)->next = tmp_to_del->next;
   (tmp_to_del->next)->prev = tmp_to_del->prev;
   delete tmp_to_del;
-  _size--;
+  --_size;
   return val;
 }
+
 template <typename T>
-T TDoublyLinkedList<T>::erase(TNode<T>* node_pos) {
-  if (!is_containing_node(node_pos)) {
-    throw std::logic_error("ERROR: DLL doesn't contain this node");
-  }
-  if (node_pos == _head) {
-    return pop_front();
-  }
-  if (node_pos == _tail) {
-    return pop_back();
-  }
-  T val = node_pos->data;
-  (node_pos->prev)->next = node_pos->next;
-  (node_pos->next)->prev = node_pos->prev;
-  delete node_pos;
-  _size--;
-  return val;
-}
-template <typename T>
-TNode<T>* TDoublyLinkedList<T>::find(const T& val) const noexcept {
+TNode<T>* TDLL<T>::find(const T& val) const noexcept {
   TNode<T>* tmp = _head;
   while (tmp != nullptr) {
     if (tmp->data == val) {
@@ -354,8 +338,57 @@ TNode<T>* TDoublyLinkedList<T>::find(const T& val) const noexcept {
   return nullptr;
 }
 
+template <typename T>
+TDLL<T>& TDLL<T>::operator=(const TDLL& other) {
+  if (this != &other) {
+    while (!is_empty()) {
+      pop_front();
+    }
+    TNode<T>* current = other._head;
+    while (current != nullptr) {
+      push_back(current->data);
+      current = current->next;
+    }
+  }
+  return *this;
+}
+template <typename T>
+TDLL<T>& TDLL<T>::operator=(TDLL&& other) noexcept {
+  if (this != &other) {
+    while (!is_empty()) {
+      pop_front();
+    }
+    _head = other._head;
+    _tail = other._tail;
+    _size = other._size;
+    other._head = nullptr;
+    other._tail = nullptr;
+    other._size = 0;
+  }
+  return *this;
+}
+
 template <class T>
-bool TDoublyLinkedList<T>::is_containing_node(TNode<T>* node) const noexcept {
+bool TDLL<T>::operator==(const TDLL& other) const noexcept {
+  if (_size != other._size) {
+    return false;
+  }
+  TNode<T>* curr1 = _head;
+  TNode<T>* curr2 = other._head;
+  while (curr1 != nullptr) {
+    if (curr1->data != curr2->data) return false;
+    curr1 = curr1->next;
+    curr2 = curr2->next;
+  }
+  return true;
+}
+template <class T>
+bool TDLL<T>::operator!=(const TDLL<T>& other) const noexcept {
+  return !(*this == other);
+}
+
+template <class T>
+bool TDLL<T>::is_containing_node(TNode<T>* node) const noexcept {
   if (is_empty() || node == nullptr) {
     return false;
   }
@@ -367,6 +400,36 @@ bool TDoublyLinkedList<T>::is_containing_node(TNode<T>* node) const noexcept {
     tmp = tmp->next;
   }
   return false;
+}
+
+template <class T>
+typename TDLL<T>::iterator TDLL<T>::begin() noexcept {
+  return iterator(_head);
+}
+
+template <class T>
+typename TDLL<T>::iterator TDLL<T>::end() noexcept {
+  return iterator(nullptr);
+}
+
+template <class T>
+typename TDLL<T>::const_iterator TDLL<T>::begin() const noexcept {
+  return const_iterator(_head);
+}
+
+template <class T>
+typename TDLL<T>::const_iterator TDLL<T>::end() const noexcept {
+  return const_iterator(nullptr);
+}
+
+template <class T>
+typename TDLL<T>::const_iterator TDLL<T>::cbegin() const noexcept {
+  return const_iterator(_head);
+}
+
+template <class T>
+typename TDLL<T>::const_iterator TDLL<T>::cend() const noexcept {
+  return const_iterator(nullptr);
 }
 
 #endif  // LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_

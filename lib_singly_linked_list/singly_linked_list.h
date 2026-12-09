@@ -147,8 +147,11 @@ TSLL<T>::TSLL(TSLL&& other) noexcept
 }
 template <class T>
 TSLL<T>::~TSLL() {
-  while (!is_empty()) {
-    pop_front();
+  TNode<T>* current = _head;
+  while (current != nullptr) {
+    TNode<T>* next = current->next;
+    delete current;
+    current = next;
   }
 }
 
@@ -223,20 +226,20 @@ void TSLL<T>::push_back(const T& value) noexcept {
 }
 
 template <class T>
-TNode<T>* TSLL<T>::insert(const T& value, size_t index) {
-  if (index > _size) {
-    throw std::out_of_range("ERROR: Index out of range!");
+TNode<T>* TSLL<T>::insert(const T& value, size_t pos) {
+  if (pos > _size) {
+    throw std::out_of_range("ERROR: Position out of range!");
   }
-  if (index == 0) {
+  if (pos == 0) {
     push_front(value);
     return _head;
   }
-  if (index == _size) {
+  if (pos == _size) {
     push_back(value);
     return _tail;
   }
   TNode<T>* current = _head;
-  for (size_t i = 0; i < index - 1; ++i) {
+  for (size_t i = 0; i < pos - 1; ++i) {
     current = current->next;
   }
   return insert(value, current);
@@ -293,18 +296,18 @@ T TSLL<T>::pop_back() {
   return popped_data;
 }
 template <class T>
-T TSLL<T>::erase(size_t index) {
-  if (index >= _size) {
-    throw std::out_of_range("ERROR: Index out of range!");
+T TSLL<T>::erase(size_t pos) {
+  if (pos >= _size) {
+    throw std::out_of_range("ERROR: Position out of range!");
   }
-  if (index == 0) {
+  if (pos == 0) {
     return pop_front();
   }
-  if (index == _size - 1) {
+  if (pos == _size - 1) {
     return pop_back();
   }
   TNode<T>* prev = _head;
-  for (size_t i = 0; i < index - 1; ++i) {
+  for (size_t i = 0; i < pos - 1; ++i) {
     prev = prev->next;
   }
   TNode<T>* target = prev->next;
