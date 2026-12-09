@@ -34,7 +34,7 @@ TEST(ClassDSU, can_joint_once) {
   EXPECT_EQ(dsu1.find(53), 53);
 }
 
-TEST(ClassDSU, can_joint_many) {
+TEST(ClassDSU, can_joint_many_and_find_hard) {
   DSU dsu1(100);
   dsu1.joint(42, 52);
   dsu1.joint(52, 67);

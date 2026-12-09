@@ -54,6 +54,68 @@ class TSLL {
   bool operator==(const TSLL&) const noexcept;
   bool operator!=(const TSLL&) const noexcept;
 
+  // Iterator:
+  template <typename Type, typename NodeType>
+  // 2 types for const and non const not to repeat code
+  class Iterator {
+   private:
+    NodeType* _current;
+
+   public:
+    explicit Iterator(NodeType* current = nullptr) : _current(current) {}
+    Iterator(const Iterator& other) : _current(other._current) {}
+
+    Iterator& operator++() {  // prefix
+      if (_current != nullptr) {
+        _current = _current->next;
+      }
+      return *this;
+    }
+    Iterator operator++(int) {  // postfix
+      Iterator tmp = *this;
+      ++(*this);
+      return tmp;
+    }
+    Type& operator*() const {
+        return _current->data;
+    }
+    NodeType* operator->() const {
+        return _current;
+    }
+    Iterator& operator=(const Iterator& it) {
+      _current = it._current;
+      return *this;
+    }
+    Iterator& operator+=(size_t offset) {
+      for (size_t i = 0; i < offset && _current != nullptr; ++i) {
+        _current = _current->next;
+      }
+      return *this;
+    }
+    Iterator operator+(size_t offset) const {
+      Iterator tmp(_current);
+      tmp += offset;
+      return tmp;
+    }
+
+    bool operator==(const Iterator& it) const noexcept {
+      return _current == it._current;
+    }
+    bool operator!=(const Iterator& it) const noexcept {
+      return !(*this == it);
+    }
+  };
+
+  typedef Iterator<T, TNode<T>> iterator;
+  typedef Iterator<const T, const TNode<T>> const_iterator;
+
+  iterator begin() noexcept;
+  iterator end() noexcept;
+  const_iterator begin() const noexcept;
+  const_iterator end() const noexcept;
+  const_iterator cbegin() const noexcept;
+  const_iterator cend() const noexcept;
+
  private:
   bool is_containing_node(TNode<T>*) const noexcept;
 };
@@ -294,6 +356,24 @@ bool TSLL<T>::is_containing_node(TNode<T>* node_ptr) const noexcept {
     current = current->next;
   }
   return false;
+}
+
+template <class T>
+typename TSLL<T>::iterator TSLL<T>::begin() noexcept {
+  return iterator(_head);
+}
+template <class T>
+typename TSLL<T>::iterator TSLL<T>::end() noexcept {
+  return _tail != nullptr ? iterator(_tail->next) : iterator(nullptr);
+}
+template <class T>
+typename TSLL<T>::const_iterator TSLL<T>::begin() const noexcept {
+  return const_iterator(_head);
+}
+template <class T>
+typename TSLL<T>::const_iterator TSLL<T>::end() const noexcept {
+  return _tail != nullptr ? const_iterator(_tail->next)
+                          : const_iterator(nullptr);
 }
 
 #endif  // LIB_SINGLY_LINKED_LIST_SINGLY_LINKED_LIST_H_

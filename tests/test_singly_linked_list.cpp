@@ -234,3 +234,82 @@ TEST(ClassSinglyLinkedList, can_compare_lists) {
   EXPECT_FALSE(l1 != l1);
   EXPECT_TRUE(l1 == l3);
 }
+
+TEST(ClassIteratorForSLL, can_use_begin_and_end) {
+  TSLL<int> l = {10, 20, 30};
+  TSLL<int>::iterator it = l.begin();
+
+  EXPECT_EQ(*it, 10);
+  EXPECT_TRUE(it != l.end());
+}
+
+TEST(ClassIteratorForSLL, can_modify_elements_via_iterator) {
+  TSLL<int> l = {1, 2, 3};
+  TSLL<int>::iterator it = l.begin();
+  *it = 10;
+
+  EXPECT_EQ(l.head()->data, 10);
+}
+
+TEST(ClassIteratorForSLL, can_use_prefix_increment) {
+  TSLL<int> l = {10, 20, 30};
+  TSLL<int>::iterator it = l.begin();
+  TSLL<int>::iterator ref = ++it;
+
+  EXPECT_EQ(*it, 20);
+  EXPECT_EQ(*ref, 20);
+}
+
+TEST(ClassIteratorForSLL, can_use_postfix_increment) {
+  TSLL<int> l = {10, 20, 30};
+  TSLL<int>::iterator it = l.begin();
+  TSLL<int>::iterator old = it++;
+
+  EXPECT_EQ(*old, 10);
+  EXPECT_EQ(*it, 20);
+}
+
+TEST(ClassIteratorForSLL, can_use_addition_assignment_offset) {
+  TSLL<int> l = {10, 20, 30, 40};
+  TSLL<int>::iterator it = l.begin();
+  it += 2;
+
+  EXPECT_EQ(*it, 30);
+}
+
+TEST(ClassIteratorForSLL, can_use_addition_operator_offset) {
+  TSLL<int> l = {10, 20, 30, 40};
+  TSLL<int>::iterator offset_it = l.begin() + 3;
+
+  EXPECT_EQ(*offset_it, 40);
+}
+
+TEST(ClassIteratorForSLL, can_compare_iterators) {
+  TSLL<int> l = {10, 20};
+  TSLL<int>::iterator it1 = l.begin();
+  TSLL<int>::iterator it2 = l.begin();
+
+  EXPECT_TRUE(it1 == it2);
+
+  ++it2;
+
+  EXPECT_TRUE(it1 != it2);
+}
+
+TEST(ClassIteratorForSLL, can_work_with_range_based_for) {
+  TSLL<int> l = {1, 2, 3};
+  int sum = 0;
+  for (int val : l) {
+    sum += val;
+  }
+
+  EXPECT_EQ(sum, 6);
+}
+
+TEST(ClassIteratorForSLL, can_use_const_iterator) {
+  const TSLL<int> l = {100, 200};
+  TSLL<int>::const_iterator it = l.begin();
+
+  EXPECT_EQ(*it, 100);
+  EXPECT_TRUE(it != l.end());
+}
