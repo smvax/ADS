@@ -113,8 +113,6 @@ class TSLL {
   iterator end() noexcept;
   const_iterator begin() const noexcept;
   const_iterator end() const noexcept;
-  const_iterator cbegin() const noexcept;
-  const_iterator cend() const noexcept;
 
  private:
   bool is_containing_node(TNode<T>*) const noexcept;
