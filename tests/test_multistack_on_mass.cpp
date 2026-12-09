@@ -103,7 +103,7 @@ TEST(ClassMultiStackOnMass, can_throw_when_push_in_completely_full_multistack) {
   ASSERT_THROW(ms.push(0, 3), std::overflow_error);
 }
 
-TEST(ClassMultiStackOnMass, complex_combinate_push_pop_and_repack) {
+TEST(ClassMultiStackOnMass, can_combinate_push_pop_and_repack) {
   TMultiStackOnMass<int> ms(2, 4);
   ms.push(0, 1);
   ms.push(0, 2);
@@ -118,7 +118,7 @@ TEST(ClassMultiStackOnMass, complex_combinate_push_pop_and_repack) {
   EXPECT_TRUE(ms.is_empty());
 }
 
-TEST(ClassMultiStackOnMass, constructor_calculates_remainders_correctly) {
+TEST(ClassMultiStackOnMass, can_calculate_remainders_correctly) {
   TMultiStackOnMass<int> ms(3, 7);
 
   EXPECT_EQ(ms.get_left(0), 0);

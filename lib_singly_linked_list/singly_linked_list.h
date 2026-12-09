@@ -1,0 +1,299 @@
+// Copyright 2026 smvax
+
+#ifndef LIB_SINGLY_LINKED_LIST_SINGLY_LINKED_LIST_H_
+#define LIB_SINGLY_LINKED_LIST_SINGLY_LINKED_LIST_H_
+
+#include <iostream>
+#include <stdexcept>
+#include <utility>
+
+template <class T>
+struct TNode {
+  T data;
+  TNode* next;
+
+  explicit TNode(const T& value, TNode* next_node = nullptr);
+};
+
+template <class T>
+TNode<T>::TNode(const T& value, TNode* next_node)
+    : data(value), next(next_node) {}
+
+template <class T>
+class TSLL {
+  TNode<T>* _head;
+  TNode<T>* _tail;
+  size_t _size;
+
+ public:
+  TSLL();
+  TSLL(std::initializer_list<T>);
+  TSLL(const TSLL&);
+  TSLL(TSLL&&) noexcept;
+  ~TSLL();
+
+  TSLL& operator=(const TSLL&);
+  TSLL& operator=(TSLL&&) noexcept;
+
+  inline size_t size() const noexcept;
+  inline TNode<T>* head() const noexcept;
+  inline TNode<T>* tail() const noexcept;
+  inline bool is_empty() const noexcept;
+
+  void push_front(const T&) noexcept;
+  void push_back(const T&) noexcept;
+  TNode<T>* insert(const T&, size_t);
+  TNode<T>* insert(const T&, TNode<T>*);
+
+  T pop_front();
+  T pop_back();
+  T erase(size_t);
+
+  TNode<T>* find(const T&) const noexcept;
+
+  bool operator==(const TSLL&) const noexcept;
+  bool operator!=(const TSLL&) const noexcept;
+
+ private:
+  bool is_containing_node(TNode<T>*) const noexcept;
+};
+
+template <class T>
+TSLL<T>::TSLL() : _head(nullptr), _tail(nullptr), _size(0) {}
+template <class T>
+TSLL<T>::TSLL(std::initializer_list<T> list)
+    : _head(nullptr), _tail(nullptr), _size(0) {
+  for (const auto& item : list) {
+    push_back(item);
+  }
+}
+template <class T>
+TSLL<T>::TSLL(const TSLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
+  TNode<T>* current = other._head;
+  while (current != nullptr) {
+    push_back(current->data);
+    current = current->next;
+  }
+}
+template <class T>
+TSLL<T>::TSLL(TSLL&& other) noexcept
+    : _head(other._head), _tail(other._tail), _size(other._size) {
+  other._head = nullptr;
+  other._tail = nullptr;
+  other._size = 0;
+}
+template <class T>
+TSLL<T>::~TSLL() {
+  while (!is_empty()) {
+    pop_front();
+  }
+}
+
+template <class T>
+inline size_t TSLL<T>::size() const noexcept {
+  return _size;
+}
+template <class T>
+inline TNode<T>* TSLL<T>::head() const noexcept {
+  return _head;
+}
+template <class T>
+inline TNode<T>* TSLL<T>::tail() const noexcept {
+  return _tail;
+}
+template <class T>
+inline bool TSLL<T>::is_empty() const noexcept {
+  return _size == 0;
+}
+
+template <class T>
+TSLL<T>& TSLL<T>::operator=(const TSLL& other) {
+  if (this != &other) {
+    while (!is_empty()) {
+      pop_front();
+    }
+    TNode<T>* current = other._head;
+    while (current != nullptr) {
+      push_back(current->data);
+      current = current->next;
+    }
+  }
+  return *this;
+}
+template <class T>
+TSLL<T>& TSLL<T>::operator=(TSLL&& other) noexcept {
+  if (this != &other) {
+    while (!is_empty()) {
+      pop_front();
+    }
+    _head = other._head;
+    _tail = other._tail;
+    _size = other._size;
+    other._head = nullptr;
+    other._tail = nullptr;
+    other._size = 0;
+  }
+  return *this;
+}
+
+template <class T>
+void TSLL<T>::push_front(const T& value) noexcept {
+  TNode<T>* new_node = new TNode<T>(value, _head);
+  _head = new_node;
+  if (_tail == nullptr) {
+    _tail = _head;
+  }
+  ++_size;
+}
+
+template <class T>
+void TSLL<T>::push_back(const T& value) noexcept {
+  TNode<T>* new_node = new TNode<T>(value);
+  if (is_empty()) {
+    _head = new_node;
+    _tail = new_node;
+  } else {
+    _tail->next = new_node;
+    _tail = new_node;
+  }
+  ++_size;
+}
+
+template <class T>
+TNode<T>* TSLL<T>::insert(const T& value, size_t index) {
+  if (index > _size) {
+    throw std::out_of_range("ERROR: Index out of range!");
+  }
+  if (index == 0) {
+    push_front(value);
+    return _head;
+  }
+  if (index == _size) {
+    push_back(value);
+    return _tail;
+  }
+  TNode<T>* current = _head;
+  for (size_t i = 0; i < index - 1; ++i) {
+    current = current->next;
+  }
+  return insert(value, current);
+}
+template <class T>
+TNode<T>* TSLL<T>::insert(const T& value, TNode<T>* node_pos) {
+  if (!is_containing_node(node_pos)) {
+    throw std::logic_error("ERROR: TSLL doesn't contain this node!");
+  }
+  TNode<T>* new_node = new TNode<T>(value, node_pos->next);
+  if (node_pos == _tail) {
+    _tail = new_node;
+  }
+  node_pos->next = new_node;
+  ++_size;
+  return new_node;
+}
+
+template <class T>
+T TSLL<T>::pop_front() {
+  if (is_empty()) {
+    throw std::underflow_error("ERROR: TSLL is empty!");
+  }
+  TNode<T>* temp = _head;
+  T popped_data = temp->data;
+  _head = _head->next;
+  delete temp;
+  --_size;
+  if (is_empty()) {
+    _tail = nullptr;
+  }
+  return popped_data;
+}
+template <class T>
+T TSLL<T>::pop_back() {
+  if (is_empty()) {
+    throw std::underflow_error("ERROR: TSLL is empty!");
+  }
+  T popped_data = _tail->data;
+  if (_head == _tail) {
+    delete _head;
+    _head = nullptr;
+    _tail = nullptr;
+  } else {
+    TNode<T>* current = _head;
+    while (current->next != _tail) {
+      current = current->next;
+    }
+    delete _tail;
+    _tail = current;
+    _tail->next = nullptr;
+  }
+  --_size;
+  return popped_data;
+}
+template <class T>
+T TSLL<T>::erase(size_t index) {
+  if (index >= _size) {
+    throw std::out_of_range("ERROR: Index out of range!");
+  }
+  if (index == 0) {
+    return pop_front();
+  }
+  if (index == _size - 1) {
+    return pop_back();
+  }
+  TNode<T>* prev = _head;
+  for (size_t i = 0; i < index - 1; ++i) {
+    prev = prev->next;
+  }
+  TNode<T>* target = prev->next;
+  T removed_data = target->data;
+  prev->next = target->next;
+  delete target;
+  --_size;
+  return removed_data;
+}
+
+template <class T>
+TNode<T>* TSLL<T>::find(const T& value) const noexcept {
+  TNode<T>* current = _head;
+  while (current != nullptr) {
+    if (current->data == value) {
+      return current;
+    }
+    current = current->next;
+  }
+  return nullptr;
+}
+
+template <class T>
+bool TSLL<T>::operator==(const TSLL& other) const noexcept {
+  if (_size != other._size) {
+    return false;
+  }
+  TNode<T>* curr1 = _head;
+  TNode<T>* curr2 = other._head;
+  while (curr1 != nullptr) {
+    if (curr1->data != curr2->data) return false;
+    curr1 = curr1->next;
+    curr2 = curr2->next;
+  }
+  return true;
+}
+template <class T>
+bool TSLL<T>::operator!=(const TSLL& other) const noexcept {
+  return !(*this == other);
+}
+
+template <class T>
+bool TSLL<T>::is_containing_node(TNode<T>* node_ptr) const noexcept {
+  if (node_ptr == nullptr) return false;
+  TNode<T>* current = _head;
+  while (current != nullptr) {
+    if (current == node_ptr) {
+      return true;
+    }
+    current = current->next;
+  }
+  return false;
+}
+
+#endif  // LIB_SINGLY_LINKED_LIST_SINGLY_LINKED_LIST_H_
