@@ -127,7 +127,7 @@ class TDLL {
 
   typedef Iterator<T, TNode<T>> iterator;
   typedef Iterator<const T, const TNode<T>> const_iterator;
-  
+
   iterator begin() noexcept;
   iterator end() noexcept;
   const_iterator begin() const noexcept;
