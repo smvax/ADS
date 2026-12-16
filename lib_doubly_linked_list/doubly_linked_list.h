@@ -134,6 +134,12 @@ class TDLList {
   const_iterator end() const noexcept;
   const_iterator cbegin() const noexcept;
   const_iterator cend() const noexcept;
+  iterator rbegin() noexcept;
+  iterator rend() noexcept;
+  const_iterator rbegin() const noexcept;
+  const_iterator rend() const noexcept;
+  const_iterator crbegin() const noexcept;
+  const_iterator crend() const noexcept;
 
  private:
   bool is_containing_node(TNode<T>*) const noexcept;
@@ -434,5 +440,36 @@ template <class T>
 typename TDLList<T>::const_iterator TDLList<T>::cend() const noexcept {
   return const_iterator(nullptr);
 }
+
+template <class T>
+typename TDLList<T>::iterator TDLList<T>::rbegin() noexcept {
+  return iterator(_tail);
+}
+
+template <class T>
+typename TDLList<T>::iterator TDLList<T>::rend() noexcept {
+  return iterator(nullptr);
+}
+
+template <class T>
+typename TDLList<T>::const_iterator TDLList<T>::rbegin() const noexcept {
+  return const_iterator(_tail);
+}
+
+template <class T>
+typename TDLList<T>::const_iterator TDLList<T>::rend() const noexcept {
+  return const_iterator(nullptr);
+}
+
+template <class T>
+typename TDLList<T>::const_iterator TDLList<T>::crbegin() const noexcept {
+  return const_iterator(_tail);
+}
+
+template <class T>
+typename TDLList<T>::const_iterator TDLList<T>::crend() const noexcept {
+  return const_iterator(nullptr);
+}
+
 
 #endif  // LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_

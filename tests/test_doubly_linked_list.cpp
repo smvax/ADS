@@ -357,3 +357,36 @@ TEST(ClassIteratorForDLL, can_use_const_iterator) {
   EXPECT_EQ(*it, 100);
   EXPECT_TRUE(it != l.cend());
 }
+
+TEST(ClassIteratorForDLL, can_use_rbegin_and_rend) {
+  TDLList<int> l = {10, 20, 30};
+  TDLList<int>::iterator it1 = l.rbegin();
+  TDLList<int>::iterator it2 = l.rend();
+
+  EXPECT_EQ(*it1, 30);
+  EXPECT_EQ(l.head()->data, 10);
+
+  --it1;
+  --it1;
+  --it1;
+
+  EXPECT_TRUE(it1 == it2);
+}
+
+TEST(ClassIteratorForDLL, can_use_const_reverse_iterator) {
+  const TDLList<int> l = {100, 200, 300};
+  TDLList<int>::const_iterator it1 = l.crbegin();
+  TDLList<int>::const_iterator it2 = l.crend();
+
+  EXPECT_EQ(*it1, 300);
+  EXPECT_TRUE(it1 != it2);
+
+  --it1;
+  EXPECT_EQ(*it1, 200);
+
+  --it1;
+  EXPECT_EQ(*it1, 100);
+
+  --it1;
+  EXPECT_TRUE(it1 == it2);
+}
