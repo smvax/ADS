@@ -122,7 +122,8 @@ class TSLList {
 };
 
 template <class T>
-TSLList<T>::TSLList() : _head(nullptr), _tail(nullptr), _size(0) {}
+TSLList<T>::TSLList()
+    : _head(nullptr), _tail(nullptr), _size(0) {}
 template <class T>
 TSLList<T>::TSLList(std::initializer_list<T> list)
     : _head(nullptr), _tail(nullptr), _size(0) {
@@ -131,7 +132,8 @@ TSLList<T>::TSLList(std::initializer_list<T> list)
   }
 }
 template <class T>
-TSLList<T>::TSLList(const TSLList& other) : _head(nullptr), _tail(nullptr), _size(0) {
+TSLList<T>::TSLList(const TSLList& other)
+    : _head(nullptr), _tail(nullptr), _size(0) {
   TNode<T>* current = other._head;
   while (current != nullptr) {
     push_back(current->data);
