@@ -130,7 +130,6 @@ inline int TMultiStackOnMass<T>::get_top(size_t part) const {
   return _tops[part];
 }
 
-
 template <class T>
 void TMultiStackOnMass<T>::push(size_t part, const T& elem) {
   if (is_full()) {

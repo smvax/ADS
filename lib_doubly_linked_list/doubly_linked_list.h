@@ -22,17 +22,17 @@ TNode<T>::TNode(const T& val, TNode<T>* next_node, TNode<T>* prev_node)
     : data(val), next(next_node), prev(prev_node) {}
 
 template <class T>
-class TDLL {
+class TDLList {
   TNode<T>* _head;
   TNode<T>* _tail;
   size_t _size;
 
  public:
-  TDLL();
-  TDLL(std::initializer_list<T>);
-  TDLL(const TDLL&);
-  TDLL(TDLL&&) noexcept;
-  ~TDLL();
+  TDLList();
+  TDLList(std::initializer_list<T>);
+  TDLList(const TDLList&);
+  TDLList(TDLList&&) noexcept;
+  ~TDLList();
 
   inline size_t size() const noexcept;
   inline TNode<T>* head() const noexcept;
@@ -50,11 +50,11 @@ class TDLL {
 
   TNode<T>* find(const T&) const noexcept;
 
-  TDLL& operator=(const TDLL&);
-  TDLL& operator=(TDLL&&) noexcept;
+  TDLList& operator=(const TDLList&);
+  TDLList& operator=(TDLList&&) noexcept;
 
-  bool operator==(const TDLL&) const noexcept;
-  bool operator!=(const TDLL&) const noexcept;
+  bool operator==(const TDLList&) const noexcept;
+  bool operator!=(const TDLList&) const noexcept;
 
   // Iterator:
   template <typename Type, typename NodeType>
@@ -140,16 +140,16 @@ class TDLL {
 };
 
 template <typename T>
-TDLL<T>::TDLL() : _head(nullptr), _tail(nullptr), _size(0) {}
+TDLList<T>::TDLList() : _head(nullptr), _tail(nullptr), _size(0) {}
 template <typename T>
-TDLL<T>::TDLL(std::initializer_list<T> list)
+TDLList<T>::TDLList(std::initializer_list<T> list)
     : _head(nullptr), _tail(nullptr), _size(0) {
   for (const auto& item : list) {
     push_back(item);
   }
 }
 template <typename T>
-TDLL<T>::TDLL(const TDLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
+TDLList<T>::TDLList(const TDLList& other) : _head(nullptr), _tail(nullptr), _size(0) {
   TNode<T>* current = other._head;
   while (current != nullptr) {
     push_back(current->data);
@@ -157,14 +157,14 @@ TDLL<T>::TDLL(const TDLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
   }
 }
 template <typename T>
-TDLL<T>::TDLL(TDLL&& other) noexcept
+TDLList<T>::TDLList(TDLList&& other) noexcept
     : _head(other._head), _tail(other._tail), _size(other._size) {
   other._head = nullptr;
   other._tail = nullptr;
   other._size = 0;
 }
 template <typename T>
-TDLL<T>::~TDLL() {
+TDLList<T>::~TDLList() {
   TNode<T>* current = _head;
   while (current != nullptr) {
     TNode<T>* next = current->next;
@@ -174,24 +174,24 @@ TDLL<T>::~TDLL() {
 }
 
 template <class T>
-inline size_t TDLL<T>::size() const noexcept {
+inline size_t TDLList<T>::size() const noexcept {
   return _size;
 }
 template <class T>
-inline TNode<T>* TDLL<T>::head() const noexcept {
+inline TNode<T>* TDLList<T>::head() const noexcept {
   return _head;
 }
 template <class T>
-inline TNode<T>* TDLL<T>::tail() const noexcept {
+inline TNode<T>* TDLList<T>::tail() const noexcept {
   return _tail;
 }
 template <class T>
-inline bool TDLL<T>::is_empty() const noexcept {
+inline bool TDLList<T>::is_empty() const noexcept {
   return _size == 0;
 }
 
 template <typename T>
-TNode<T>* TDLL<T>::push_front(const T& data) noexcept {
+TNode<T>* TDLList<T>::push_front(const T& data) noexcept {
   TNode<T>* tmp = new TNode<T>(data, _head, nullptr);
   if (is_empty()) {
     _tail = tmp;
@@ -203,7 +203,7 @@ TNode<T>* TDLL<T>::push_front(const T& data) noexcept {
   return _head;
 }
 template <typename T>
-TNode<T>* TDLL<T>::push_back(const T& data) noexcept {
+TNode<T>* TDLList<T>::push_back(const T& data) noexcept {
   TNode<T>* tmp = new TNode<T>(data, nullptr, _tail);
   if (is_empty()) {
     _head = tmp;
@@ -216,7 +216,7 @@ TNode<T>* TDLL<T>::push_back(const T& data) noexcept {
 }
 
 template <typename T>
-TNode<T>* TDLL<T>::insert(const T& value, size_t pos) {
+TNode<T>* TDLList<T>::insert(const T& value, size_t pos) {
   if (pos > _size) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
@@ -245,9 +245,9 @@ TNode<T>* TDLL<T>::insert(const T& value, size_t pos) {
   return new_node;
 }
 template <typename T>
-TNode<T>* TDLL<T>::insert(const T& data, TNode<T>* node_pos) {
+TNode<T>* TDLList<T>::insert(const T& data, TNode<T>* node_pos) {
   if (!is_containing_node(node_pos)) {
-    throw std::logic_error("ERROR: DLL doesn't contain this node!");
+    throw std::logic_error("ERROR: TDLList doesn't contain this node!");
   }
   TNode<T>* new_node = new TNode<T>(data, node_pos->next, node_pos);
   if (node_pos == _tail) {
@@ -261,9 +261,9 @@ TNode<T>* TDLL<T>::insert(const T& data, TNode<T>* node_pos) {
 }
 
 template <typename T>
-T TDLL<T>::pop_front() {
+T TDLList<T>::pop_front() {
   if (is_empty()) {
-    throw std::underflow_error("ERROR: DLL is empty. Can't pop_front!");
+    throw std::underflow_error("ERROR: TDLList is empty. Can't pop_front!");
   }
   TNode<T>* tmp_to_del = _head;
   T val = tmp_to_del->data;
@@ -279,9 +279,9 @@ T TDLL<T>::pop_front() {
 }
 
 template <typename T>
-T TDLL<T>::pop_back() {
+T TDLList<T>::pop_back() {
   if (is_empty()) {
-    throw std::underflow_error("ERROR: DLL is empty. Can't pop_back!");
+    throw std::underflow_error("ERROR: TDLList is empty. Can't pop_back!");
   }
   TNode<T>* tmp_to_del = _tail;
   T res = tmp_to_del->data;
@@ -296,7 +296,7 @@ T TDLL<T>::pop_back() {
   return res;
 }
 template <typename T>
-T TDLL<T>::erase(size_t pos) {
+T TDLList<T>::erase(size_t pos) {
   if (pos >= _size || is_empty()) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
@@ -327,7 +327,7 @@ T TDLL<T>::erase(size_t pos) {
 }
 
 template <typename T>
-TNode<T>* TDLL<T>::find(const T& val) const noexcept {
+TNode<T>* TDLList<T>::find(const T& val) const noexcept {
   TNode<T>* tmp = _head;
   while (tmp != nullptr) {
     if (tmp->data == val) {
@@ -339,7 +339,7 @@ TNode<T>* TDLL<T>::find(const T& val) const noexcept {
 }
 
 template <typename T>
-TDLL<T>& TDLL<T>::operator=(const TDLL& other) {
+TDLList<T>& TDLList<T>::operator=(const TDLList& other) {
   if (this != &other) {
     while (!is_empty()) {
       pop_front();
@@ -353,7 +353,7 @@ TDLL<T>& TDLL<T>::operator=(const TDLL& other) {
   return *this;
 }
 template <typename T>
-TDLL<T>& TDLL<T>::operator=(TDLL&& other) noexcept {
+TDLList<T>& TDLList<T>::operator=(TDLList&& other) noexcept {
   if (this != &other) {
     while (!is_empty()) {
       pop_front();
@@ -369,7 +369,7 @@ TDLL<T>& TDLL<T>::operator=(TDLL&& other) noexcept {
 }
 
 template <class T>
-bool TDLL<T>::operator==(const TDLL& other) const noexcept {
+bool TDLList<T>::operator==(const TDLList& other) const noexcept {
   if (_size != other._size) {
     return false;
   }
@@ -383,12 +383,12 @@ bool TDLL<T>::operator==(const TDLL& other) const noexcept {
   return true;
 }
 template <class T>
-bool TDLL<T>::operator!=(const TDLL<T>& other) const noexcept {
+bool TDLList<T>::operator!=(const TDLList<T>& other) const noexcept {
   return !(*this == other);
 }
 
 template <class T>
-bool TDLL<T>::is_containing_node(TNode<T>* node) const noexcept {
+bool TDLList<T>::is_containing_node(TNode<T>* node) const noexcept {
   if (is_empty() || node == nullptr) {
     return false;
   }
@@ -403,32 +403,32 @@ bool TDLL<T>::is_containing_node(TNode<T>* node) const noexcept {
 }
 
 template <class T>
-typename TDLL<T>::iterator TDLL<T>::begin() noexcept {
+typename TDLList<T>::iterator TDLList<T>::begin() noexcept {
   return iterator(_head);
 }
 
 template <class T>
-typename TDLL<T>::iterator TDLL<T>::end() noexcept {
+typename TDLList<T>::iterator TDLList<T>::end() noexcept {
   return iterator(nullptr);
 }
 
 template <class T>
-typename TDLL<T>::const_iterator TDLL<T>::begin() const noexcept {
+typename TDLList<T>::const_iterator TDLList<T>::begin() const noexcept {
   return const_iterator(_head);
 }
 
 template <class T>
-typename TDLL<T>::const_iterator TDLL<T>::end() const noexcept {
+typename TDLList<T>::const_iterator TDLList<T>::end() const noexcept {
   return const_iterator(nullptr);
 }
 
 template <class T>
-typename TDLL<T>::const_iterator TDLL<T>::cbegin() const noexcept {
+typename TDLList<T>::const_iterator TDLList<T>::cbegin() const noexcept {
   return const_iterator(_head);
 }
 
 template <class T>
-typename TDLL<T>::const_iterator TDLL<T>::cend() const noexcept {
+typename TDLList<T>::const_iterator TDLList<T>::cend() const noexcept {
   return const_iterator(nullptr);
 }
 

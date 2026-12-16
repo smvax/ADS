@@ -29,6 +29,10 @@ add_subdirectory(lib_singly_linked_list)     # подключаем дополн
 
 add_subdirectory(lib_disjoint_set_union)     # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_disjoint_union_set
 
+add_subdirectory(lib_stack_on_list)          # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_stack_on_list
+
+add_subdirectory(lib_queue_on_list)          # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_queue_on_list
+
 add_subdirectory(main)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)

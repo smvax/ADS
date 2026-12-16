@@ -20,20 +20,20 @@ TNode<T>::TNode(const T& value, TNode* next_node)
     : data(value), next(next_node) {}
 
 template <class T>
-class TSLL {
+class TSLList {
   TNode<T>* _head;
   TNode<T>* _tail;
   size_t _size;
 
  public:
-  TSLL();
-  TSLL(std::initializer_list<T>);
-  TSLL(const TSLL&);
-  TSLL(TSLL&&) noexcept;
-  ~TSLL();
+  TSLList();
+  TSLList(std::initializer_list<T>);
+  TSLList(const TSLList&);
+  TSLList(TSLList&&) noexcept;
+  ~TSLList();
 
-  TSLL& operator=(const TSLL&);
-  TSLL& operator=(TSLL&&) noexcept;
+  TSLList& operator=(const TSLList&);
+  TSLList& operator=(TSLList&&) noexcept;
 
   inline size_t size() const noexcept;
   inline TNode<T>* head() const noexcept;
@@ -51,8 +51,8 @@ class TSLL {
 
   TNode<T>* find(const T&) const noexcept;
 
-  bool operator==(const TSLL&) const noexcept;
-  bool operator!=(const TSLL&) const noexcept;
+  bool operator==(const TSLList&) const noexcept;
+  bool operator!=(const TSLList&) const noexcept;
 
   // Iterator:
   template <typename Type, typename NodeType>
@@ -122,16 +122,16 @@ class TSLL {
 };
 
 template <class T>
-TSLL<T>::TSLL() : _head(nullptr), _tail(nullptr), _size(0) {}
+TSLList<T>::TSLList() : _head(nullptr), _tail(nullptr), _size(0) {}
 template <class T>
-TSLL<T>::TSLL(std::initializer_list<T> list)
+TSLList<T>::TSLList(std::initializer_list<T> list)
     : _head(nullptr), _tail(nullptr), _size(0) {
   for (const auto& item : list) {
     push_back(item);
   }
 }
 template <class T>
-TSLL<T>::TSLL(const TSLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
+TSLList<T>::TSLList(const TSLList& other) : _head(nullptr), _tail(nullptr), _size(0) {
   TNode<T>* current = other._head;
   while (current != nullptr) {
     push_back(current->data);
@@ -139,14 +139,14 @@ TSLL<T>::TSLL(const TSLL& other) : _head(nullptr), _tail(nullptr), _size(0) {
   }
 }
 template <class T>
-TSLL<T>::TSLL(TSLL&& other) noexcept
+TSLList<T>::TSLList(TSLList&& other) noexcept
     : _head(other._head), _tail(other._tail), _size(other._size) {
   other._head = nullptr;
   other._tail = nullptr;
   other._size = 0;
 }
 template <class T>
-TSLL<T>::~TSLL() {
+TSLList<T>::~TSLList() {
   TNode<T>* current = _head;
   while (current != nullptr) {
     TNode<T>* next = current->next;
@@ -156,24 +156,24 @@ TSLL<T>::~TSLL() {
 }
 
 template <class T>
-inline size_t TSLL<T>::size() const noexcept {
+inline size_t TSLList<T>::size() const noexcept {
   return _size;
 }
 template <class T>
-inline TNode<T>* TSLL<T>::head() const noexcept {
+inline TNode<T>* TSLList<T>::head() const noexcept {
   return _head;
 }
 template <class T>
-inline TNode<T>* TSLL<T>::tail() const noexcept {
+inline TNode<T>* TSLList<T>::tail() const noexcept {
   return _tail;
 }
 template <class T>
-inline bool TSLL<T>::is_empty() const noexcept {
+inline bool TSLList<T>::is_empty() const noexcept {
   return _size == 0;
 }
 
 template <class T>
-TSLL<T>& TSLL<T>::operator=(const TSLL& other) {
+TSLList<T>& TSLList<T>::operator=(const TSLList& other) {
   if (this != &other) {
     while (!is_empty()) {
       pop_front();
@@ -187,7 +187,7 @@ TSLL<T>& TSLL<T>::operator=(const TSLL& other) {
   return *this;
 }
 template <class T>
-TSLL<T>& TSLL<T>::operator=(TSLL&& other) noexcept {
+TSLList<T>& TSLList<T>::operator=(TSLList&& other) noexcept {
   if (this != &other) {
     while (!is_empty()) {
       pop_front();
@@ -203,7 +203,7 @@ TSLL<T>& TSLL<T>::operator=(TSLL&& other) noexcept {
 }
 
 template <class T>
-void TSLL<T>::push_front(const T& value) noexcept {
+void TSLList<T>::push_front(const T& value) noexcept {
   TNode<T>* new_node = new TNode<T>(value, _head);
   _head = new_node;
   if (_tail == nullptr) {
@@ -213,7 +213,7 @@ void TSLL<T>::push_front(const T& value) noexcept {
 }
 
 template <class T>
-void TSLL<T>::push_back(const T& value) noexcept {
+void TSLList<T>::push_back(const T& value) noexcept {
   TNode<T>* new_node = new TNode<T>(value);
   if (is_empty()) {
     _head = new_node;
@@ -226,7 +226,7 @@ void TSLL<T>::push_back(const T& value) noexcept {
 }
 
 template <class T>
-TNode<T>* TSLL<T>::insert(const T& value, size_t pos) {
+TNode<T>* TSLList<T>::insert(const T& value, size_t pos) {
   if (pos > _size) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
@@ -245,9 +245,9 @@ TNode<T>* TSLL<T>::insert(const T& value, size_t pos) {
   return insert(value, current);
 }
 template <class T>
-TNode<T>* TSLL<T>::insert(const T& value, TNode<T>* node_pos) {
+TNode<T>* TSLList<T>::insert(const T& value, TNode<T>* node_pos) {
   if (!is_containing_node(node_pos)) {
-    throw std::logic_error("ERROR: TSLL doesn't contain this node!");
+    throw std::logic_error("ERROR: TSLList doesn't contain this node!");
   }
   TNode<T>* new_node = new TNode<T>(value, node_pos->next);
   if (node_pos == _tail) {
@@ -259,9 +259,9 @@ TNode<T>* TSLL<T>::insert(const T& value, TNode<T>* node_pos) {
 }
 
 template <class T>
-T TSLL<T>::pop_front() {
+T TSLList<T>::pop_front() {
   if (is_empty()) {
-    throw std::underflow_error("ERROR: TSLL is empty!");
+    throw std::underflow_error("ERROR: TSLList is empty!");
   }
   TNode<T>* temp = _head;
   T popped_data = temp->data;
@@ -274,9 +274,9 @@ T TSLL<T>::pop_front() {
   return popped_data;
 }
 template <class T>
-T TSLL<T>::pop_back() {
+T TSLList<T>::pop_back() {
   if (is_empty()) {
-    throw std::underflow_error("ERROR: TSLL is empty!");
+    throw std::underflow_error("ERROR: TSLList is empty!");
   }
   T popped_data = _tail->data;
   if (_head == _tail) {
@@ -296,7 +296,7 @@ T TSLL<T>::pop_back() {
   return popped_data;
 }
 template <class T>
-T TSLL<T>::erase(size_t pos) {
+T TSLList<T>::erase(size_t pos) {
   if (pos >= _size) {
     throw std::out_of_range("ERROR: Position out of range!");
   }
@@ -319,7 +319,7 @@ T TSLL<T>::erase(size_t pos) {
 }
 
 template <class T>
-TNode<T>* TSLL<T>::find(const T& value) const noexcept {
+TNode<T>* TSLList<T>::find(const T& value) const noexcept {
   TNode<T>* current = _head;
   while (current != nullptr) {
     if (current->data == value) {
@@ -331,7 +331,7 @@ TNode<T>* TSLL<T>::find(const T& value) const noexcept {
 }
 
 template <class T>
-bool TSLL<T>::operator==(const TSLL& other) const noexcept {
+bool TSLList<T>::operator==(const TSLList& other) const noexcept {
   if (_size != other._size) {
     return false;
   }
@@ -345,12 +345,12 @@ bool TSLL<T>::operator==(const TSLL& other) const noexcept {
   return true;
 }
 template <class T>
-bool TSLL<T>::operator!=(const TSLL& other) const noexcept {
+bool TSLList<T>::operator!=(const TSLList& other) const noexcept {
   return !(*this == other);
 }
 
 template <class T>
-bool TSLL<T>::is_containing_node(TNode<T>* node_ptr) const noexcept {
+bool TSLList<T>::is_containing_node(TNode<T>* node_ptr) const noexcept {
   if (node_ptr == nullptr) return false;
   TNode<T>* current = _head;
   while (current != nullptr) {
@@ -363,30 +363,28 @@ bool TSLL<T>::is_containing_node(TNode<T>* node_ptr) const noexcept {
 }
 
 template <class T>
-typename TSLL<T>::iterator TSLL<T>::begin() noexcept {
+typename TSLList<T>::iterator TSLList<T>::begin() noexcept {
   return iterator(_head);
 }
 template <class T>
-typename TSLL<T>::iterator TSLL<T>::end() noexcept {
-  return _tail != nullptr ? iterator(_tail->next) : iterator(nullptr);
+typename TSLList<T>::iterator TSLList<T>::end() noexcept {
+  return iterator(nullptr);
 }
 template <class T>
-typename TSLL<T>::const_iterator TSLL<T>::begin() const noexcept {
+typename TSLList<T>::const_iterator TSLList<T>::begin() const noexcept {
   return const_iterator(_head);
 }
 template <class T>
-typename TSLL<T>::const_iterator TSLL<T>::end() const noexcept {
-  return _tail != nullptr ? const_iterator(_tail->next)
-                          : const_iterator(nullptr);
+typename TSLList<T>::const_iterator TSLList<T>::end() const noexcept {
+  return const_iterator(nullptr);
 }
 template <class T>
-typename TSLL<T>::const_iterator TSLL<T>::cbegin() const noexcept {
+typename TSLList<T>::const_iterator TSLList<T>::cbegin() const noexcept {
   return const_iterator(_head);
 }
 template <class T>
-typename TSLL<T>::const_iterator TSLL<T>::cend() const noexcept {
-  return _tail != nullptr ? const_iterator(_tail->next)
-                          : const_iterator(nullptr);
+typename TSLList<T>::const_iterator TSLList<T>::cend() const noexcept {
+  return const_iterator(nullptr);
 }
 
 #endif  // LIB_SINGLY_LINKED_LIST_SINGLY_LINKED_LIST_H_
