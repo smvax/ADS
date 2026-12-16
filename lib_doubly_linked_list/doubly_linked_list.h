@@ -140,7 +140,8 @@ class TDLList {
 };
 
 template <typename T>
-TDLList<T>::TDLList() : _head(nullptr), _tail(nullptr), _size(0) {}
+TDLList<T>::TDLList()
+    : _head(nullptr), _tail(nullptr), _size(0) {}
 template <typename T>
 TDLList<T>::TDLList(std::initializer_list<T> list)
     : _head(nullptr), _tail(nullptr), _size(0) {
@@ -149,7 +150,8 @@ TDLList<T>::TDLList(std::initializer_list<T> list)
   }
 }
 template <typename T>
-TDLList<T>::TDLList(const TDLList& other) : _head(nullptr), _tail(nullptr), _size(0) {
+TDLList<T>::TDLList(const TDLList& other)
+    : _head(nullptr), _tail(nullptr), _size(0) {
   TNode<T>* current = other._head;
   while (current != nullptr) {
     push_back(current->data);
@@ -247,7 +249,8 @@ TNode<T>* TDLList<T>::insert(const T& value, size_t pos) {
 template <typename T>
 TNode<T>* TDLList<T>::insert(const T& data, TNode<T>* node_pos) {
   if (!is_containing_node(node_pos)) {
-    throw std::logic_error("ERROR: TDLList doesn't contain this node!");
+    throw std::logic_error(
+        "ERROR: TDLList doesn't contain this node!");
   }
   TNode<T>* new_node = new TNode<T>(data, node_pos->next, node_pos);
   if (node_pos == _tail) {

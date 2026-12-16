@@ -3,8 +3,8 @@
 #ifndef LIB_STACK_ON_LIST_STACK_ON_LIST_H_
 #define LIB_STACK_ON_LIST_STACK_ON_LIST_H_
 
-#include "../lib_singly_linked_list/singly_linked_list.h"
 #include <stdexcept>
+#include "../lib_singly_linked_list/singly_linked_list.h"
 
 template <class T>
 class TStackOnList {
