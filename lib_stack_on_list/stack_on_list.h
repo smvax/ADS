@@ -13,7 +13,7 @@ class TStackOnList {
 
  public:
   explicit TStackOnList(size_t);
-  TStackOnList(const TStackOnList&);
+  TStackOnList(const TStackOnList&) = default;
   ~TStackOnList() = default;
 
   inline bool is_empty() const noexcept;
@@ -32,9 +32,6 @@ TStackOnList<T>::TStackOnList(size_t capacity) {
   }
   _capacity = capacity;
 }
-template <class T>
-TStackOnList<T>::TStackOnList(const TStackOnList& other)
-    : _data(other._data), _capacity(other._capacity) {}
 
 template <class T>
 inline bool TStackOnList<T>::is_empty() const noexcept {

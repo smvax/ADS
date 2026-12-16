@@ -39,8 +39,8 @@ class TDLList {
   inline TNode<T>* tail() const noexcept;
   inline bool is_empty() const noexcept;
 
-  TNode<T>* push_front(const T&) noexcept;
-  TNode<T>* push_back(const T&) noexcept;
+  TNode<T>* push_front(const T&);
+  TNode<T>* push_back(const T&);
   TNode<T>* insert(const T&, size_t);
   TNode<T>* insert(const T&, TNode<T>*);
 
@@ -193,7 +193,7 @@ inline bool TDLList<T>::is_empty() const noexcept {
 }
 
 template <typename T>
-TNode<T>* TDLList<T>::push_front(const T& data) noexcept {
+TNode<T>* TDLList<T>::push_front(const T& data) {
   TNode<T>* tmp = new TNode<T>(data, _head, nullptr);
   if (is_empty()) {
     _tail = tmp;
@@ -205,7 +205,7 @@ TNode<T>* TDLList<T>::push_front(const T& data) noexcept {
   return _head;
 }
 template <typename T>
-TNode<T>* TDLList<T>::push_back(const T& data) noexcept {
+TNode<T>* TDLList<T>::push_back(const T& data) {
   TNode<T>* tmp = new TNode<T>(data, nullptr, _tail);
   if (is_empty()) {
     _head = tmp;

@@ -40,8 +40,8 @@ class TSLList {
   inline TNode<T>* tail() const noexcept;
   inline bool is_empty() const noexcept;
 
-  void push_front(const T&) noexcept;
-  void push_back(const T&) noexcept;
+  void push_front(const T&);
+  void push_back(const T&);
   TNode<T>* insert(const T&, size_t);
   TNode<T>* insert(const T&, TNode<T>*);
 
@@ -205,7 +205,7 @@ TSLList<T>& TSLList<T>::operator=(TSLList&& other) noexcept {
 }
 
 template <class T>
-void TSLList<T>::push_front(const T& value) noexcept {
+void TSLList<T>::push_front(const T& value) {
   TNode<T>* new_node = new TNode<T>(value, _head);
   _head = new_node;
   if (_tail == nullptr) {
@@ -215,7 +215,7 @@ void TSLList<T>::push_front(const T& value) noexcept {
 }
 
 template <class T>
-void TSLList<T>::push_back(const T& value) noexcept {
+void TSLList<T>::push_back(const T& value) {
   TNode<T>* new_node = new TNode<T>(value);
   if (is_empty()) {
     _head = new_node;
