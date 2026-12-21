@@ -471,5 +471,4 @@ typename TDLList<T>::const_iterator TDLList<T>::crend() const noexcept {
   return const_iterator(nullptr);
 }
 
-
 #endif  // LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_
