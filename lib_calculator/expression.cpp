@@ -34,7 +34,10 @@ static int get_operator_priority(char op) {
   }
   return -1;
 }
-static double(*find_function(const std::string& name))(double) {
+
+using MathFunc = double (*)(double);  // for linter
+
+static MathFunc find_function(const std::string& name) {
   if (name == "sin") {
     return my_sin;
   }
