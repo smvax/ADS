@@ -6,95 +6,78 @@
 #include <cstdlib>
 #include <iostream>
 
-#include "memdata.h"
+#include "../lib_vector/memdata.h"
 
 template <typename T>
 class TVector {
-  TMemData<T> _mem;  // хранилище данных + размер  + вместимость
-  size_t _front;              // индекс первого элемента
-  size_t _back;               // индекс последнего элемента
+  TMemData<T> _mem;
+  size_t _front;
+  size_t _back;
 
  public:
-  // конструкторы
-  TVector(size_t size = 0);  // конструктор по размеру + по умолчанию
-  TVector(std::initializer_list<T>);  // конструктор по списку
-                                               // инициализации
-  TVector(const T*, size_t);          // конструктор инициализации
-  TVector(const TVector<T>&);          // конструктор копирования
-  TVector(TVector<T>&&) noexcept;      // конструктор с move-семантикой
-                                               // деструктор
-  ~TVector() = default;                         // напишется компилятором
+  TVector(size_t size = 0);
+  TVector(std::initializer_list<T>);
+  TVector(const T*, size_t);
+  TVector(const TVector<T>&);
+  TVector(TVector<T>&&) noexcept;
+  ~TVector() = default;
 
-  // публичные методы проверок
-  inline bool is_empty() const noexcept;  // на пустоту
-  inline bool is_full() const noexcept;   // на переполнение
+  inline bool is_empty() const noexcept;
+  inline bool is_full() const noexcept;
 
-  // геттеры
-  inline size_t get_size() const noexcept;      // размера
-  inline size_t get_capacity() const noexcept;  // вместимости
-  inline T get_front() const;  // первого элемента (возвр. копию)
-  inline size_t get_front_idx() const;  // первого элемента (возвр. индекс) ДЛЯ GTESTS
-  inline T get_back() const;  // последнего элемента (возвр. копию)
-  inline size_t get_back_idx() const;  // последнего элемента (возвр. индес) ДЛЯ GTESTS
-  inline TMemData<T> get_mem_copy()
-      const noexcept;  // копии мемдаты (для тестов)
-  inline const TMemData<T>& get_mem_original()
-      const noexcept;  // оригинала мемдаты (для тестов на move)
+  inline size_t get_size() const noexcept;
+  inline size_t get_capacity() const noexcept;
+  inline T get_front() const;
+  inline size_t get_front_idx() const;
+  inline T get_back() const;
+  inline size_t get_back_idx() const;
+  inline TMemData<T> get_mem_copy() const noexcept;
+  inline const TMemData<T>& get_mem_original() const noexcept;
 
-  // сеттеры
-  inline T& front_ref();  // первого элемента (возвр. ссылку)
-  inline T& back_ref();   // последнего элемента (возвр. ссылку)
+  inline T& front_ref();
+  inline T& back_ref();
 
-  // публичные методы вставок
-  void push_front(T) noexcept;                // 1 элемента в начало
-  void push_front_many(T*, size_t) noexcept;  // нескольких в начало
-  void push_back(T) noexcept;                 // 1 элемента в конец
-  void push_back_many(T*, size_t) noexcept;   // нескольких в конец
-  void insert(T, size_t);                     // 1 элемента по позиции
-  void insert_many(T*, size_t, size_t);       // нескольких по позиции
+  void push_front(T) noexcept;
+  void push_front_many(T*, size_t) noexcept;
+  void push_back(T) noexcept;
+  void push_back_many(T*, size_t) noexcept;
+  void insert(T, size_t);
+  void insert_many(T*, size_t, size_t);
 
-  // удалений
-  void pop_front();                 // 1 элемента из начала
-  void pop_front_many(size_t);      // нескольких из начала
-  void pop_back();                  // 1 элемента из конца
-  void pop_back_many(size_t);       // нескольких из конца
-  void erase(size_t);               // 1 элемента по позиции
-  void erase_many(size_t, size_t);  // нескольких по позиции
-  void shrink_to_fit();             // неиспользуемой памяти
+  void pop_front();
+  void pop_front_many(size_t);
+  void pop_back();
+  void pop_back_many(size_t);
+  void erase(size_t);
+  void erase_many(size_t, size_t);
+  void shrink_to_fit();
 
-  // перегрузки операторов
-  TVector<T>& operator=(
-      const TVector<T>&) noexcept;  // присваивания
-  TVector<T>& operator=(
-      TVector<T>&&) noexcept;  // присваивания с move-семантикой
-  T operator[](
-      size_t) const noexcept;  // обращения по индексу (не изм., возвр. копию)
-  T& operator[](
-      size_t) noexcept;  // обращения по индексу (изм., возвр. ссылку)
+  TVector<T>& operator=(const TVector<T>&) noexcept;
+  TVector<T>& operator=(TVector<T>&&) noexcept;
+  T operator[](size_t) const noexcept;
+  T& operator[](size_t) noexcept;
 
-  // дружественные функции
-  // перегрузки ввода-вывода
   template <typename T>
   friend std::ostream& operator<<(std::ostream&,
-                                  const TVector<T>&);  // вывода
+                                  const TVector<T>&);
   template <typename T>
   friend std::istream& operator>>(std::istream&,
-                                  TVector<T>&);  // ввода
-  // сортировки и перемешивания
-  template <typename T>
-  friend void quick_sort(TVector<T>&);  // сортировки (Хоара)
-  template <typename T>
-  friend void shuffle(TVector<T>&);  // перемешивания (Фишер-Йетса)
+                                  TVector<T>&);
 
-  // ИТЕРАТОР
+  template <typename T>
+  friend void quick_sort(TVector<T>&);
+  template <typename T>
+  friend void shuffle(TVector<T>&);
+
+  // ITERATOR
 
   template <typename Type>
   class Iterator {
-    Type* _p_start;       // Указатель на начало физического массива (_mem._data)
-    Type* _p_cur;         // Текущий указатель на элемент
-    size_t _capacity;     // Вместимость массива
-    size_t _front_idx;    // Физический индекс начала вектора
-    size_t _logical_pos;  // Логическая позиция (от 0 до size)
+    Type* _p_start;
+    Type* _p_cur;
+    size_t _capacity;
+    size_t _front_idx;
+    size_t _logical_pos;
 
    public:
     Iterator()
@@ -103,7 +86,8 @@ class TVector {
           _capacity(0),
           _front_idx(0),
           _logical_pos(0) {}
-    Iterator(Type* start, size_t capacity, size_t front_idx, size_t logical_pos)
+    Iterator(Type* start, size_t capacity,
+        size_t front_idx, size_t logical_pos)
         : _p_start(start),
           _capacity(capacity),
           _front_idx(front_idx),
@@ -119,19 +103,30 @@ class TVector {
       update_ptr();
     }
 
-    inline Type* get_start_pointer() const noexcept { return _p_start; }
-    inline size_t get_capacity() const noexcept { return _capacity; }
-    inline size_t get_front_idx() const noexcept { return _front_idx; }
-    inline size_t get_logical_pos() const noexcept { return _logical_pos; }
+    inline Type* get_start_pointer() const noexcept {
+        return _p_start;
+    }
+    inline size_t get_capacity() const noexcept {
+        return _capacity;
+    }
+    inline size_t get_front_idx() const noexcept {
+        return _front_idx;
+    }
+    inline size_t get_logical_pos() const noexcept {
+        return _logical_pos;
+    }
 
     inline bool operator==(const Iterator& other) const noexcept {
-      return _p_start == other._p_start && _logical_pos == other._logical_pos;
+      return (_p_start == other._p_start &&
+          _logical_pos == other._logical_pos);
     }
     inline bool operator!=(const Iterator& other) const noexcept {
       return !(*this == other);
     }
 
-    inline Type& operator*() const noexcept { return *_p_cur; }
+    inline Type& operator*() const noexcept {
+        return *_p_cur;
+    }
     Iterator& operator++() noexcept {
       _logical_pos++;
       update_ptr();
@@ -184,7 +179,6 @@ class TVector {
     }
 
     private:
-    // Вспомогательный метод для обновления p_cur на основе логической позиции
     void update_ptr() {
       if (_capacity == 0) {
         _p_cur = nullptr;
@@ -199,33 +193,34 @@ class TVector {
   typedef Iterator<const T> const_iterator;
 
   inline iterator begin() noexcept {
-    return iterator(_mem.get_data_changeable(), _mem.get_capacity(), _front, 0);
+    return iterator(_mem.get_data_changeable(),
+        _mem.get_capacity(), _front, 0);
   }
   inline iterator end() noexcept {
-    return iterator(_mem.get_data_changeable(), _mem.get_capacity(), _front,
-                    _mem.get_size());
+    return iterator(_mem.get_data_changeable(),
+        _mem.get_capacity(), _front, _mem.get_size());
   }
   inline const_iterator begin() const noexcept {
-    return const_iterator(_mem.get_data_const(), _mem.get_capacity(), _front, 0);
+    return const_iterator(_mem.get_data_const(),
+        _mem.get_capacity(), _front, 0);
   }
   inline const_iterator end() const noexcept {
-    return const_iterator(_mem.get_data_const(), _mem.get_capacity(), _front,
-                          _mem.get_size());
+    return const_iterator(_mem.get_data_const(),
+        _mem.get_capacity(), _front, _mem.get_size());
   }
   inline const_iterator cbegin() const noexcept {
-    return const_iterator(_mem.get_data_const(), _mem.get_capacity(), _front, 0);
+    return const_iterator(_mem.get_data_const(),
+        _mem.get_capacity(), _front, 0);
   }
   inline const_iterator cend() const noexcept {
-    return const_iterator(_mem.get_data_const(), _mem.get_capacity(), _front,
-                          _mem.get_size());
+    return const_iterator(_mem.get_data_const(),
+        _mem.get_capacity(), _front, _mem.get_size());
   }
 
  private:
-  // служебный метод получения (геттер) физического индекса по относительному
   inline size_t get_mem_index(size_t i) const;
 };
 
-// реализация инлайновых методов в хедере, но вне класса
 template <typename T>
 inline bool TVector<T>::is_empty() const noexcept {
   return _mem.is_empty();
@@ -247,7 +242,8 @@ inline T TVector<T>::get_front() const {
   if (_mem._size != 0) {
     return (_mem._data)[_front];
   } else {
-    throw std::logic_error("ERROR: Vector is empty! Can't get front");
+    throw std::logic_error(
+        "ERROR: Vector is empty! Can't get front");
   }
 }
 template <typename T>
@@ -255,7 +251,8 @@ inline size_t TVector<T>::get_front_idx() const {
   if (_mem._size != 0) {
     return _front;
   } else {
-    throw std::logic_error("ERROR: Vector is empty! Can't get front");
+    throw std::logic_error(
+        "ERROR: Vector is empty! Can't get front");
   }
 }
 template <typename T>
@@ -263,7 +260,8 @@ inline T TVector<T>::get_back() const {
   if (_mem._size != 0) {
     return (_mem._data)[_back];
   } else {
-    throw std::logic_error("ERROR: Vector is empty! Can't get back");
+    throw std::logic_error(
+        "ERROR: Vector is empty! Can't get back");
   }
 }
 template <typename T>
@@ -271,7 +269,8 @@ inline size_t TVector<T>::get_back_idx() const {
   if (_mem._size != 0) {
     return _back;
   } else {
-    throw std::logic_error("ERROR: Vector is empty! Can't get back");
+    throw std::logic_error(
+        "ERROR: Vector is empty! Can't get back");
   }
 }
 template <typename T>
@@ -304,9 +303,8 @@ inline size_t TVector<T>::get_mem_index(size_t i) const {
   return ((i + _front) % _mem._capacity);
 }
 
-//========РЕАЛИЗАЦИЯ МЕТОДОВ ВЕКТОРА=======
+//REALISATION
 
-// конструкторы
 template <typename T>
 TVector<T>::TVector(size_t size) {
   TMemData<T> temp(size);
@@ -351,8 +349,6 @@ TVector<T>::TVector(TVector<T>&& other) noexcept {
   other._back = 0;
 }
 
-// публичные методы
-// вставок
 template <typename T>
 void TVector<T>::push_front(T element) noexcept {
   _mem._size++;
@@ -367,9 +363,9 @@ void TVector<T>::push_front(T element) noexcept {
   }
 }
 template <typename T>
-void TVector<T>::push_front_many(T* elements,
-                                          size_t size) noexcept {
-  for (int i = size - 1; i >= 0; i--) {  // идем с конца тк кладем в начало
+void TVector<T>::push_front_many(
+    T* elements, size_t size) noexcept {
+  for (int i = size - 1; i >= 0; i--) {
     push_front(elements[i]);
   }
 }
@@ -389,14 +385,15 @@ void TVector<T>::push_back(T element) noexcept {
 template <typename T>
 void TVector<T>::push_back_many(T* elements,
                                          size_t size) noexcept {
-  for (int i = 0; i < size; i++) {  // идем с начала тк кладем в конец
+  for (int i = 0; i < size; i++) {
     push_back(elements[i]);
   }
 }
 template <typename T>
 void TVector<T>::insert(T element, size_t i) {
   if (i > _mem._size) {
-    throw std::out_of_range("ERROR: Insert index out of range!");
+    throw std::out_of_range(
+        "ERROR: Insert index out of range!");
   } else {
     if (i == 0) {
       push_front(element);
@@ -421,7 +418,8 @@ template <typename T>
 void TVector<T>::insert_many(T* elements, size_t size,
                                       size_t i) {
   if (i > _mem._size) {
-    throw std::out_of_range("ERROR: Insert (many) index out of range!");
+    throw std::out_of_range(
+        "ERROR: Insert (many) index out of range!");
   } else {
     for (int j = 0; j < size; j++) {
       insert(elements[j], i + j);
@@ -429,11 +427,11 @@ void TVector<T>::insert_many(T* elements, size_t size,
   }
 }
 
-// удалений
 template <typename T>
 void TVector<T>::pop_front() {
   if (_mem._size == 0) {
-    throw std::logic_error("ERROR: Empty vector! Can't pop front");
+    throw std::logic_error(
+        "ERROR: Empty vector! Can't pop front");
   } else {
     _mem._size--;
     if (_mem._size != 0) {
@@ -454,7 +452,8 @@ void TVector<T>::pop_front() {
 template <typename T>
 void TVector<T>::pop_front_many(size_t count) {
   if (_mem._size < count) {
-    throw std::logic_error("ERROR: Popping (front) too many elements!");
+    throw std::logic_error(
+        "ERROR: Popping (front) too many elements!");
   } else {
     _mem._size -= count;
     if (_mem._size != 0) {
@@ -475,7 +474,8 @@ void TVector<T>::pop_front_many(size_t count) {
 template <typename T>
 void TVector<T>::pop_back() {
   if (_mem._size == 0) {
-    throw std::logic_error("ERROR: Empty vector! Can't pop back");
+    throw std::logic_error(
+        "ERROR: Empty vector! Can't pop back");
   } else {
     _mem._size--;
     if (_mem._size != 0) {
@@ -496,7 +496,8 @@ void TVector<T>::pop_back() {
 template <typename T>
 void TVector<T>::pop_back_many(size_t count) {
   if (_mem._size < count) {
-    throw std::logic_error("ERROR: Popping (back) too many elements!");
+    throw std::logic_error(
+        "ERROR: Popping (back) too many elements!");
   } else {
     _mem._size -= count;
     if (_mem._size != 0) {
@@ -517,7 +518,8 @@ void TVector<T>::pop_back_many(size_t count) {
 template <typename T>
 void TVector<T>::erase(size_t i) {
   if (i >= _mem._size) {
-    throw std::out_of_range("ERROR: Erase index out of range!");
+    throw std::out_of_range(
+        "ERROR: Erase index out of range!");
   } else {
     if (i == 0) {
       pop_front();
@@ -544,7 +546,8 @@ void TVector<T>::erase(size_t i) {
 template <typename T>
 void TVector<T>::erase_many(size_t i, size_t count) {
   if (i + count > _mem._size) {
-    throw std::logic_error("ERROR: Erasing too many elements!");
+    throw std::logic_error(
+        "ERROR: Erasing too many elements!");
   }
   for (int j = 0; j < count; j++) {
     erase(i);
@@ -568,7 +571,6 @@ void TVector<T>::shrink_to_fit() {
   _mem._capacity = _mem._size;
 }
 
-// перегрузки операторов
 template <typename T>
 TVector<T>& TVector<T>::operator=(
     const TVector<T>& other) noexcept {
@@ -600,14 +602,13 @@ T& TVector<T>::operator[](size_t i) noexcept {
   return _mem._data[(*this).get_mem_index(i)];
 }
 
-// дружественные функции
-// сортировки и перемешивания
 template <typename T>
 void quick_sort(TVector<T>& vector) {
   if (vector._mem.get_size() <= 1) {
     return;
   }
-  vector._mem.reset_memory(vector._mem.get_size(), vector._front);
+  vector._mem.reset_memory(vector._mem.get_size(),
+      vector._front);
   vector._front = 0;
   vector._back = vector._mem.get_size() - 1;
   quick_sort(vector._mem);
@@ -617,29 +618,30 @@ void shuffle(TVector<T>& vector) {
   if (vector._mem.get_size() <= 1) {
     return;
   }
-  vector._mem.reset_memory(vector._mem.get_size(), vector._front);
+  vector._mem.reset_memory(vector._mem.get_size(),
+      vector._front);
   vector._front = 0;
   vector._back = vector._mem.get_size() - 1;
   shuffle(vector._mem);
 }
-// перегрузки ввода-вывода
 template <typename T>
 std::ostream& operator<<(std::ostream& out,
-                         const TVector<T>& vector) {  // вывода
+                         const TVector<T>& vector) {
   out << "{ ";
   size_t size = vector.get_size();
   if (size != 0) {
     out << vector._mem.get_data_const()[vector._front];
   }
   for (size_t i = 1; i < size; i++) {
-    out << ", " << vector._mem.get_data_const()[vector.get_mem_index(i)];
+    out << ", " <<
+        vector._mem.get_data_const()[vector.get_mem_index(i)];
   }
   out << " }";
   return out;
 }
 template <typename T>
 std::istream& operator>>(std::istream& in,
-                         TVector<T>& vector) {  // ввода
+                         TVector<T>& vector) {
   TVector<T> temp;
   T element;
   in >> element;

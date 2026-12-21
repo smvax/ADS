@@ -3,75 +3,61 @@
 #ifndef LIB_VECTOR_MEMDATA_H_
 #define LIB_VECTOR_MEMDATA_H_
 
-#include <cstdlib>  // дл€ рандома
+#include <cstdlib>
 #include <ctime>
 #include <initializer_list>
 #include <iostream>
-#include <sstream>  // дл€ std::istringstream
-#include <string>  // дл€ std::getline
+#include <sstream>
+#include <string>
 #include <random>
 
-#define MEM_STEP 15  // шаг: сколько выдел€етс€ €чеек пам€ти минимум при добавлении эл-тов
+#define MEM_STEP 15
 
 template <typename T>
 class TVector;
 
 template <typename T>
 class TMemData {
-  T* _data;  // хранилище данных
-  size_t _size;        // размер заполненной части хранилища
-  size_t _capacity;    // вместимость хранилища
+  T* _data;
+  size_t _size;
+  size_t _capacity;
 
  public:
-  // конструкторы
-  TMemData(size_t size = 0);                     // по размеру + по умолчанию
-  TMemData(std::initializer_list<T>);  // по списку инициализации
-  TMemData(const T*, size_t);          // инициализации
-  TMemData(const TMemData&);                      // копировани€
-  TMemData(TMemData&&) noexcept;                  // с move-семантикой
-  // деструктор
+  TMemData(size_t size = 0);
+  TMemData(std::initializer_list<T>);
+  TMemData(const T*, size_t);
+  TMemData(const TMemData&);
+  TMemData(TMemData&&) noexcept;
   ~TMemData();
 
-  // публичные методы проверок
-  inline bool is_empty() const noexcept;  // на пустоту
+  inline bool is_empty() const noexcept;
 
-  // геттеры
-  inline size_t get_size() const noexcept;      // размера
-  inline size_t get_capacity() const noexcept;  // вместимости
-  inline const T* const get_data_const()
-      const noexcept;  // хранилища (возвр указ-ль по которому Ќ≈Ћ№«я мен€ть)
+  inline size_t get_size() const noexcept;
+  inline size_t get_capacity() const noexcept;
+  inline const T* const get_data_const() const noexcept;
   inline T* const
-  get_data_changeable() noexcept;  // хранилища (возвр указ-ль по которому ћќ∆Ќќ мен€ть)
+  get_data_changeable() noexcept;
 
-  // сеттеры пам€ти и размера заполненной части
-  void set_memory(size_t) noexcept;  // установка пам€ти без сохранени€ данных
-  void reset_memory(
-      size_t size,
-      size_t start_index = 0);   // перевыделение пам€ти с сохранением данных
-  void clear_memory() noexcept;  // очистка пам€ти
-  inline void set_size(size_t size);  // установка размера заполненной части
+  void set_memory(size_t) noexcept;
+  void reset_memory(size_t size, size_t start_index = 0);
+  void clear_memory() noexcept;
+  inline void set_size(size_t size);
 
-  // операторы
-  TMemData& operator=(const TMemData&) noexcept;  // присваивани€
-  TMemData& operator=(TMemData&&) noexcept;  // присваивани€ с move-семантикой
-  bool operator==(const TMemData&) const noexcept;  // сравнени€
+  TMemData& operator=(const TMemData&) noexcept;
+  TMemData& operator=(TMemData&&) noexcept;
+  bool operator==(const TMemData&) const noexcept;
 
-  // друзь€шки:
-  // -функции
-  template <typename T>  // <----иначе не компилируетс€
-  friend void quick_sort(TMemData<T>& md);  // сортировки
   template <typename T>
-  friend void shuffle(TMemData<T>&);  // перемешивани€
+  friend void quick_sort(TMemData<T>& md);
+  template <typename T>
+  friend void shuffle(TMemData<T>&);
 
-  // -классы
   friend class TVector<T>;
 
  private:
-  // служебные методы
-  inline bool is_full() const noexcept;  // проверка на переполнение
+  inline bool is_full() const noexcept;
 };
 
-// реализаци€ инлайновых методов в хедере, но вне класса
 template <typename T>
 inline bool TMemData<T>::is_empty() const noexcept {
   return (_size == 0);
@@ -96,7 +82,8 @@ inline T* const TMemData<T>::get_data_changeable() noexcept {
 template <typename T>
 inline void TMemData<T>::set_size(size_t size) {
   if (size > _capacity) {
-    throw std::invalid_argument("ERROR: Size is bigger than capacity!");
+    throw std::invalid_argument(
+        "ERROR: Size is bigger than capacity!");
   } else {
     _size = size;
   }
@@ -106,32 +93,27 @@ inline bool TMemData<T>::is_full() const noexcept {
   return (_size >= _capacity);
 }
 
-// функции вне класса
-inline int calculate_capacity(
-    size_t);  // какую вместимость выставить при заданном кол-ве эл-тов
+inline int calculate_capacity(size_t);
 template <typename T>
 void quick_sort_recursive(T* data, int left, int right);
 template <typename T>
 int partition(T* data, int left, int right);
 
-//========–≈јЋ»«ј÷»я=========
-
-// функции вне класса
+// REALISATION:
 inline int calculate_capacity(size_t size) {
   size_t new_capacity = size / MEM_STEP;
   return (new_capacity + 1) * MEM_STEP;
 }
 
-// конструкторы
 template <typename T>
-TMemData<T>::TMemData(size_t size) {  // по размеру + по умолчанию
+TMemData<T>::TMemData(size_t size) {
   _data = nullptr;
   set_memory(size);
   _size = 0;
 }
 template <typename T>
 TMemData<T>::TMemData(
-    std::initializer_list<T> list) {  // по списку инициализации
+    std::initializer_list<T> list) {
   _data = nullptr;
   set_memory(list.size());
   for (size_t i = 0; i < _size; i++) {
@@ -139,11 +121,7 @@ TMemData<T>::TMemData(
   }
 }
 template <typename T>
-TMemData<T>::TMemData(const T* array,
-                              size_t size) {  // инициализации
-  // if (array == nullptr) {
-  //	throw std::invalid_argument("ERROR: Array pointer is a nullptr!");
-  // }
+TMemData<T>::TMemData(const T* array, size_t size) {
   _size = size;
   _data = nullptr;
   set_memory(_size);
@@ -152,7 +130,7 @@ TMemData<T>::TMemData(const T* array,
   }
 }
 template <typename T>
-TMemData<T>::TMemData(const TMemData& other) {  // копировани€
+TMemData<T>::TMemData(const TMemData& other) {
   _size = other._size;
   _data = nullptr;
   set_memory(_size);
@@ -161,7 +139,7 @@ TMemData<T>::TMemData(const TMemData& other) {  // копировани€
   }
 }
 template <typename T>
-TMemData<T>::TMemData(TMemData&& other) noexcept {  // с move-семантикой
+TMemData<T>::TMemData(TMemData&& other) noexcept {
   _size = other._size;
   _capacity = other._capacity;
   _data = other._data;
@@ -169,8 +147,6 @@ TMemData<T>::TMemData(TMemData&& other) noexcept {  // с move-семантикой
   other._capacity = 0;
   other._data = nullptr;
 }
-
-// деструктор
 template <typename T>
 TMemData<T>::~TMemData() {
   if (_data) {
@@ -178,10 +154,8 @@ TMemData<T>::~TMemData() {
   }
 }
 
-// сеттеры пам€ти
 template <typename T>
-void TMemData<T>::set_memory(
-    size_t size) noexcept {  // установка без сохр
+void TMemData<T>::set_memory(size_t size) noexcept {
   _size = size;
   _capacity = calculate_capacity(size);
   if (_data) {
@@ -191,7 +165,7 @@ void TMemData<T>::set_memory(
 }
 template <typename T>
 void TMemData<T>::reset_memory(
-    size_t size, size_t start_index) {  // перевыделение с сохранением данных
+    size_t size, size_t start_index) {
   if (start_index >= size) {
     throw std::invalid_argument(
         "ERROR: Can't reset memory! start_index >= size");
@@ -229,14 +203,13 @@ void TMemData<T>::reset_memory(
   _data = temp;
 }
 template <typename T>
-void TMemData<T>::clear_memory() noexcept {  // очистка пам€ти
+void TMemData<T>::clear_memory() noexcept {
   set_memory(0);
 }
 
-// операторы
 template <typename T>
 TMemData<T>& TMemData<T>::operator=(
-    const TMemData& other) noexcept {  // присваивани€
+    const TMemData& other) noexcept {
   if (this != &other) {
     _size = other._size;
     _capacity = other._capacity;
@@ -252,7 +225,7 @@ TMemData<T>& TMemData<T>::operator=(
 }
 template <typename T>
 TMemData<T>& TMemData<T>::operator=(
-    TMemData&& other) noexcept {  // присваивани€ с move-семантикой
+    TMemData&& other) noexcept {
   if (this != &other) {
     _size = other._size;
     _capacity = other._capacity;
@@ -266,7 +239,7 @@ TMemData<T>& TMemData<T>::operator=(
 }
 template <typename T>
 bool TMemData<T>::operator==(
-    const TMemData& other) const noexcept {  // сравнени€
+    const TMemData& other) const noexcept {
   if (_size != other._size) {
     return false;
   } else if (_data == other._data) {
@@ -283,16 +256,15 @@ bool TMemData<T>::operator==(
   }
 }
 
-// дружественные функции
 template <typename T>
-void quick_sort(TMemData<T>& md) {  // метод сортировки ’оара
+void quick_sort(TMemData<T>& md) {
   if (md._size <= 1) {
     return;
   }
   quick_sort_recursive(md._data, 0, md._size - 1);
 }
 template <typename T>
-void shuffle(TMemData<T>& md) {  // перемешивание ‘ишер-…етса
+void shuffle(TMemData<T>& md) {
   if (md._size <= 1) {
     return;
   }
@@ -305,10 +277,9 @@ void shuffle(TMemData<T>& md) {  // перемешивание ‘ишер-…етса
   }
 }
 
-// функции вне класса
 template <typename T>
-int partition(T* data, int left, int right) {  // разбиение по ’оару
-  T pivot = data[(left + right) / 2];  // опорный эл-т
+int partition(T* data, int left, int right) {
+  T pivot = data[(left + right) / 2];
   int i = left;
   int j = right;
   while (i <= j) {
