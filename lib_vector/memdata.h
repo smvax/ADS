@@ -10,6 +10,7 @@
 #include <sstream>
 #include <string>
 #include <random>
+#include <utility>
 
 #define MEM_STEP 15
 
@@ -23,7 +24,7 @@ class TMemData {
   size_t _capacity;
 
  public:
-  TMemData(size_t size = 0);
+  explicit TMemData(size_t size = 0);
   TMemData(std::initializer_list<T>);
   TMemData(const T*, size_t);
   TMemData(const TMemData&);

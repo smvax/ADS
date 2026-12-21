@@ -5,6 +5,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <utility>
 
 #include "../lib_vector/memdata.h"
 
@@ -178,7 +179,7 @@ class TVector {
       return temp -= n;
     }
 
-    private:
+     private:
     void update_ptr() {
       if (_capacity == 0) {
         _p_cur = nullptr;
@@ -303,7 +304,7 @@ inline size_t TVector<T>::get_mem_index(size_t i) const {
   return ((i + _front) % _mem._capacity);
 }
 
-//REALISATION
+// REALISATION
 
 template <typename T>
 TVector<T>::TVector(size_t size) {
@@ -652,4 +653,4 @@ std::istream& operator>>(std::istream& in,
   return in;
 }
 
-#endif  // LIB_VECTOR_VECTOR_H
+#endif  // LIB_VECTOR_VECTOR_H_
