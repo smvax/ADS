@@ -1,6 +1,7 @@
 // Copyright 2026 smvax
 
 #include <gtest/gtest.h>
+#include <utility>
 #include "../lib_vector/memdata.h"
 
 TEST(FunctionsForMemData, can_calculate_capacity) {
@@ -332,42 +333,45 @@ TEST(ClassMemData, can_move_assigment) {
 }
 
 TEST(FunctionsForMemData, can_quick_sort) {
-    TMemData<double> D1({ 6, 5, 4, 3, 2, 1 });
-    TMemData<double> D2({ 2, 2, 2, 2, 2 });
-    TMemData<double> D3({ 2, 3, 2, 4, 100000, 1 });
+  TMemData<double> D1({6, 5, 4, 3, 2, 1});
+  TMemData<double> D2({2, 2, 2, 2, 2});
+  TMemData<double> D3({2, 3, 2, 4, 100000, 1});
 
-    quick_sort(D1);
-    quick_sort(D2);
-    quick_sort(D3);
+  quick_sort(D1);
+  quick_sort(D2);
+  quick_sort(D3);
 
-    double example1[6] = { 1, 2, 3, 4, 5, 6 };
-    double example2[5] = { 2, 2, 2, 2, 2 };
-    double example3[6] = { 1, 2, 2, 3, 4, 100000 };
-    srand(time(NULL));
+  double example1[6] = {1, 2, 3, 4, 5, 6};
+  double example2[5] = {2, 2, 2, 2, 2};
+  double example3[6] = {1, 2, 2, 3, 4, 100000};
 
-    size_t random_size = (static_cast<size_t>(rand() % 100)) + 1;
-    double* random_array = new double[random_size];
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_int_distribution<size_t> size_dist(1, 100);
+  std::uniform_real_distribution<double> val_dist(-100.0, 100.0);
 
-    for (size_t i = 0; i < random_size; i++) {
-        double zero_to_one = static_cast<double>(rand()) / RAND_MAX;
-        random_array[i] = zero_to_one * 200.0 - 100.0;
-    }
-    TMemData<double> DR(random_array, random_size);
-    quick_sort(DR);
-    
-    for (size_t i = 0; i < DR.get_size() - 1; i++) {
-        EXPECT_LE(DR.get_data_const()[i],
-            DR.get_data_const()[i + 1]);
-    }
-    for (size_t i = 0; i < D1.get_size(); i++) {
-        EXPECT_EQ(D1.get_data_const()[i], example1[i]);
-    }
-    for (size_t i = 0; i < D2.get_size(); i++) {
-        EXPECT_EQ(D2.get_data_const()[i], example2[i]);
-    }
-    for (size_t i = 0; i < D3.get_size(); i++) {
-        EXPECT_EQ(D3.get_data_const()[i], example3[i]);
-    }
+  size_t random_size = size_dist(gen);
+  double* random_array = new double[random_size];
+
+  for (size_t i = 0; i < random_size; i++) {
+    random_array[i] = val_dist(gen);
+  }
+  TMemData<double> DR(random_array, random_size);
+  delete[] random_array;
+  quick_sort(DR);
+
+  for (size_t i = 0; i < DR.get_size() - 1; i++) {
+    EXPECT_LE(DR.get_data_const()[i], DR.get_data_const()[i + 1]);
+  }
+  for (size_t i = 0; i < D1.get_size(); i++) {
+    EXPECT_EQ(D1.get_data_const()[i], example1[i]);
+  }
+  for (size_t i = 0; i < D2.get_size(); i++) {
+    EXPECT_EQ(D2.get_data_const()[i], example2[i]);
+  }
+  for (size_t i = 0; i < D3.get_size(); i++) {
+    EXPECT_EQ(D3.get_data_const()[i], example3[i]);
+  }
 }
 
 TEST(FunctionsForMemData, can_shuffle) {
