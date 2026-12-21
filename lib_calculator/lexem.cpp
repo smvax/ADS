@@ -6,6 +6,8 @@
 #include <cmath>
 #include <cstdint>
 #include <stdexcept>
+#include <string>
+#include <utility>
 
 static constexpr double error_accuracy = DBL_EPSILON * 16;
 
