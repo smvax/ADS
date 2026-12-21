@@ -34,7 +34,7 @@ static int get_operator_priority(char op) {
   }
   return -1;
 }
-static double (*find_function(const std::string& name))(double) {
+static double (*find_function(const std::string& name)) (double) {
   if (name == "sin") {
     return my_sin;
   }
