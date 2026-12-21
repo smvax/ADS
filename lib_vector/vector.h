@@ -16,7 +16,7 @@ class TVector {
   size_t _back;
 
  public:
-  TVector(size_t size = 0);
+  explicit TVector(size_t size = 0);
   TVector(std::initializer_list<T>);
   TVector(const T*, size_t);
   TVector(const TVector<T>&);
@@ -179,7 +179,7 @@ class TVector {
       return temp -= n;
     }
 
-     private:
+   private:
     void update_ptr() {
       if (_capacity == 0) {
         _p_cur = nullptr;
