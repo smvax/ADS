@@ -26,7 +26,7 @@ TEST(ClassVector, can_create_with_constructor_by_size) {
 
 TEST(ClassVector,
     can_create_with_constructor_by_initializer_list) {
-    TVector<double> V1({1, 2, 3, 4, 5, 6, 7, 8, 9,\
+    TVector<double> V1({1, 2, 3, 4, 5, 6, 7, 8, 9, \
         10, 11, 12, 13, 14, 15, 16});
     TVector<double> V2({});
     double example1[16] = { 1, 2, 3, 4, 5, 6, 7, \
@@ -56,7 +56,7 @@ TEST(ClassVector, can_create_with_init_constructor) {
 }
 
 TEST(ClassVector, can_create_with_copy_constructor) {
-    TVector<double> V1({1, 2, 3, 4, 5, 6, 7, 8, 9,\
+    TVector<double> V1({1, 2, 3, 4, 5, 6, 7, 8, 9, \
         10, 11, 12, 13, 14, 15, 16});
     TVector<double> V2(V1);
     double example1[16] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, \
@@ -202,7 +202,7 @@ TEST(ClassVector, can_push_front) {
 TEST(ClassVector, can_push_front_many) {
     TVector<double> vec({ 44, 5, 7, 8 });
     std::stringstream out;
-    double list[6] = { 0,1,2,3,4,5 };
+    double list[6] = { 0, 1, 2, 3, 4, 5 };
     vec.push_front_many(list, 4);
     out << vec;
     EXPECT_EQ("{ 0, 1, 2, 3, 44, 5, 7, 8 }",
@@ -247,9 +247,8 @@ TEST(ClassVector, can_push_front_with_reallocation) {
     }
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, \
-10, 11, 12, 13, 14 }",
-        out.str());
+    "{ 1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 }",
+    out.str());
     EXPECT_EQ(17, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -265,9 +264,8 @@ TEST(ClassVector,
     vec.push_front_many(list, 3);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 1, 2, 3, 4, 5, 6, \
-7, 8, 9, 10, 11, 12, 13, 14 }",
-        out.str());
+    "{ 1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 }",
+    out.str());
     EXPECT_EQ(17, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -287,7 +285,7 @@ TEST(ClassVector, can_push_back) {
 TEST(ClassVector, can_push_back_many) {
     TVector<double> vec({ 44, 5, 7, 8 });
     std::stringstream out;
-    double list[6] = { 0,1,2,3,4,5 };
+    double list[6] = { 0, 1, 2, 3, 4, 5 };
     vec.push_back_many(list, 4);
     out << vec;
     EXPECT_EQ("{ 44, 5, 7, 8, 0, 1, 2, 3 }", out.str());
@@ -319,7 +317,7 @@ TEST(ClassVector, can_push_back_many_in_empty_vector) {
 }
 
 TEST(ClassVector, can_push_back_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, \
         8, 9, 10, 11, 12, 13, 14 });
     std::stringstream out;
     EXPECT_EQ(14, vec.get_size());
@@ -342,13 +340,12 @@ TEST(ClassVector, can_push_back_many_with_reallocation) {
     std::stringstream out;
     EXPECT_EQ(14, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
-    double list[3] = { 3,2,1 };
+    double list[3] = { 3, 2, 1 };
     vec.push_back_many(list, 3);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, \
-11, 12, 13, 14, 3, 2, 1 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 3, 2, 1 }",
+    out.str());
     EXPECT_EQ(17, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -377,7 +374,7 @@ TEST(ClassVector, can_insert_many) {
 }
 
 TEST(ClassVector, can_insert_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, \
         8, 9, 10, 11, 12, 13, 14 });
     std::stringstream out;
     EXPECT_EQ(14, vec.get_size());
@@ -385,9 +382,8 @@ TEST(ClassVector, can_insert_with_reallocation) {
     vec.insert(99, 7);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 99, 8, 9, 10,\
- 11, 12, 13, 14 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 99, 8, 9, 10, 11, 12, 13, 14 }",
+    out.str());
     EXPECT_EQ(15, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -402,9 +398,8 @@ TEST(ClassVector, can_insert_many_with_reallocation) {
     vec.insert_many(list, 3, 7);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 99, 100, 101, 8, \
-9, 10, 11, 12, 13, 14 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 99, 100, 101, 8, 9, 10, 11, 12, 13, 14 }",
+    out.str());
     EXPECT_EQ(17, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -524,7 +519,7 @@ TEST(ClassVector, can_pop_back_many) {
 }
 
 TEST(ClassVector, can_pop_back_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, \
         8, 9, 10, 11, 12, 13, 14, 15 });
     std::stringstream out;
     EXPECT_EQ(15, vec.get_size());
@@ -532,15 +527,15 @@ TEST(ClassVector, can_pop_back_with_reallocation) {
     vec.pop_back();
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 }",
+    out.str());
     EXPECT_EQ(14, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
 }
 
 TEST(ClassVector,
     can_pop_back_many_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, \
         8, 9, 10, 11, 12, 13, 14, 15, 16 });
     std::stringstream out;
     EXPECT_EQ(16, vec.get_size());
@@ -668,7 +663,7 @@ TEST(ClassVector, can_erase_back) {
 }
 
 TEST(ClassVector, can_erase_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, \
         8, 9, 10, 11, 12, 13, 14, 15 });
     std::stringstream out;
     EXPECT_EQ(15, vec.get_size());
@@ -676,15 +671,14 @@ TEST(ClassVector, can_erase_with_reallocation) {
     vec.erase(5);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, \
-12, 13, 14, 15 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15 }",
+    out.str());
     EXPECT_EQ(14, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
 }
 
 TEST(ClassVector, can_erase_many_with_reallocation) {
-    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, 8,\
+    TVector<double> vec({ 1, 2, 3, 4, 5, 6, 7, 8, \
         9, 10, 11, 12, 13, 14, 15, 16 });
     std::stringstream out;
     EXPECT_EQ(16, vec.get_size());
@@ -703,7 +697,8 @@ TEST(ClassVector, throw_when_try_erase_from_empty_vector) {
     EXPECT_THROW(vec.erase(0), std::logic_error);
 }
 
-TEST(ClassVector, throw_when_try_erase_many_from_empty_vector) {
+TEST(ClassVector,
+    throw_when_try_erase_many_from_empty_vector) {
     TVector<double> vec;
     EXPECT_THROW(vec.erase_many(0, 3), std::logic_error);
 }
@@ -789,17 +784,15 @@ TEST(ClassVector,
     }
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, \
-13, 14, 15, 16 }",
-        out.str());
+    "{ 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 }",
+    out.str());
     out.str("");
 
     vec.insert(4, 3);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, \
-12, 13, 14, 15, 16 }",
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 }",
+    out.str());
     out.str("");
 
     EXPECT_EQ(16, vec.get_size());
@@ -869,8 +862,10 @@ TEST(ClassVector, can_standard_shrink) {
 
     v.shrink_to_fit();
 
-    size_t actual_bytes = v.get_capacity() * sizeof(double);
-    size_t expected_bytes_after = v.get_capacity() * sizeof(double);
+    size_t actual_bytes =
+        v.get_capacity() * sizeof(double);
+    size_t expected_bytes_after =
+        v.get_capacity() * sizeof(double);
 
     EXPECT_EQ(actual_bytes, expected_bytes_after);
     EXPECT_EQ(actual_bytes, 3 * sizeof(double));
@@ -886,10 +881,11 @@ TEST(ClassVector, can_shrink_empty) {
 
     EXPECT_NO_THROW(v.shrink_to_fit());
 
-    size_t actual_bytes = v.get_capacity() * sizeof(double);
+    size_t actual_bytes =
+        v.get_capacity() * sizeof(double);
 
     EXPECT_EQ(v.get_size(), 0);
-    EXPECT_TRUE(actual_bytes > 0);
+    EXPECT_GT(actual_bytes, 0);
 }
 
 TEST(ClassVector, can_shrink_shifted) {
@@ -901,7 +897,7 @@ TEST(ClassVector, can_shrink_shifted) {
     v.push_front(4.0);
     v.pop_back();
 
-    EXPECT_TRUE(v.get_front_idx() != 0);
+    EXPECT_NE(v.get_front_idx(), 0);
     size_t old_size = v.get_size();
 
     v.shrink_to_fit();
@@ -925,7 +921,8 @@ TEST(ClassVector,
   TVector<double> v;
 
   ASSERT_THROW(v.insert(99.0, 1), std::out_of_range);
-  ASSERT_THROW(v.insert_many(nullptr, 5, 2), std::out_of_range);
+  ASSERT_THROW(v.insert_many(nullptr, 5, 2),
+      std::out_of_range);
 }
 
 TEST(ClassVector,
