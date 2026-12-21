@@ -260,7 +260,7 @@ TEST(ClassVector,
     std::stringstream out;
     EXPECT_EQ(14, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
-    double list[6] = { 1,2,3,4,5,6 };
+    double list[6] = { 1, 2, 3, 4, 5, 6 };
     vec.push_front_many(list, 3);
     out << vec;
     EXPECT_EQ(
@@ -327,9 +327,8 @@ TEST(ClassVector, can_push_back_with_reallocation) {
     }
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, \
-10, 11, 12, 13, 14, 3, 2, 1 }", 
-        out.str());
+    "{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 3, 2, 1 }",
+    out.str());
     EXPECT_EQ(17, vec.get_size());
     EXPECT_EQ(30, vec.get_capacity());
 }
@@ -367,7 +366,7 @@ TEST(ClassVector, can_insert_many) {
     double list[3] = { 99, 100, 101 };
     vec.insert_many(list, 3, 2);
     out << vec;
-    EXPECT_EQ("{ 1, 2, 99, 100, 101, 3, 4, 5 }", 
+    EXPECT_EQ("{ 1, 2, 99, 100, 101, 3, 4, 5 }",
         out.str());
     EXPECT_EQ(8, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
@@ -420,7 +419,7 @@ TEST(ClassVector, can_insert_many_to_front) {
     double list[3] = { 99, 100, 101 };
     vec.insert_many(list, 3, 0);
     out << vec;
-    EXPECT_EQ("{ 99, 100, 101, 1, 2, 3, 4, 5 }", 
+    EXPECT_EQ("{ 99, 100, 101, 1, 2, 3, 4, 5 }",
         out.str());
     EXPECT_EQ(8, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
@@ -463,9 +462,8 @@ TEST(ClassVector, can_pop_front_with_reallocation) {
     vec.pop_front();
     out << vec;
     EXPECT_EQ(
-        "{ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,\
- 12, 13, 14, 15 }",
-        out.str());
+    "{ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }",
+    out.str());
     EXPECT_EQ(14, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
 }
@@ -480,8 +478,8 @@ TEST(ClassVector,
     vec.pop_front_many(3);
     out << vec;
     EXPECT_EQ(
-        "{ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }",
-        out.str());
+    "{ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }",
+    out.str());
     EXPECT_EQ(12, vec.get_size());
     EXPECT_EQ(15, vec.get_capacity());
 }
@@ -761,7 +759,7 @@ TEST(ClassVector,
     vec.erase(0);
     out << vec;
     EXPECT_EQ(
-        "{ 1, 2, 3, 44, 5, 7, 8, 9, 10, 11 }", 
+        "{ 1, 2, 3, 44, 5, 7, 8, 9, 10, 11 }",
         out.str());
     out.str("");
 
