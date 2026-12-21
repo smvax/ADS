@@ -55,8 +55,8 @@ class TVector {
 
   TVector<T>& operator=(const TVector<T>&) noexcept;
   TVector<T>& operator=(TVector<T>&&) noexcept;
-  T operator[](size_t) const noexcept;
-  T& operator[](size_t) noexcept;
+  T operator[](size_t index) const noexcept;
+  T& operator[](size_t index) noexcept;
 
   template <typename T>
   friend std::ostream& operator<<(std::ostream&,

@@ -39,7 +39,7 @@ class TMemData {
   inline T* const
   get_data_changeable() noexcept;
 
-  void set_memory(size_t) noexcept;
+  void set_memory(size_t size) noexcept;
   void reset_memory(size_t size, size_t start_index = 0);
   void clear_memory() noexcept;
   inline void set_size(size_t size);
